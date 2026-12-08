@@ -35,7 +35,14 @@ export function organizationLd(site: SiteSettings) {
     email: site.email,
     telephone: site.phoneE164,
     areaServed: ["LK", "Worldwide"],
-    address: { "@type": "PostalAddress", addressCountry: "LK" },
+    address: {
+      "@type": "PostalAddress",
+      // Lines are [street, town, country]; skip placeholders like "[Office address]".
+      ...(site.address.length >= 3 && !site.address.some((l) => l.startsWith("["))
+        ? { streetAddress: site.address[0], addressLocality: site.address[1] }
+        : {}),
+      addressCountry: "LK",
+    },
     sameAs: site.socials.map((s) => s.href).filter(Boolean),
   };
 }

@@ -20,8 +20,7 @@ export const seedSite: SiteSettings = {
   phoneE164: "+94377100170",
   whatsappNumber: "94377100170",
   email: "marketing@greenwayworldtours.lk",
-  // [Placeholder] Replace with the confirmed office address.
-  address: ["[Office address]", "Sri Lanka"],
+  address: ["No 67, Colombo Road", "Kurunegala", "Sri Lanka"],
   // [Placeholder] Add real profile URLs. Links with href "" are hidden.
   socials: [
     { label: "Facebook", href: "" },

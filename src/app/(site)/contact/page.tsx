@@ -140,7 +140,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
 
             <aside aria-label="Office details" className="flex min-w-0 flex-[1_1_300px] flex-col gap-4 min-[1100px]:sticky min-[1100px]:top-28">
               <div className="flex flex-col gap-5 rounded-[24px] bg-night p-[clamp(22px,2.4vw,30px)] text-ivory">
-                <span className="font-mono text-[10px] font-medium leading-none tracking-[.2em] text-lime">HEAD OFFICE · CMB</span>
+                <span className="font-mono text-[10px] font-medium leading-none tracking-[.2em] text-lime">HEAD OFFICE · KURUNEGALA</span>
                 <address className="font-serif text-[26px] not-italic leading-[1.2]">
                   {site.address.map((line, i) => (
                     <span key={i} className="block">
