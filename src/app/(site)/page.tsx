@@ -57,6 +57,7 @@ export default async function HomePage() {
         <StatsBoard stats={home.stats} />
         <Stories stories={home.testimonials} />
         <Gallery items={home.gallery} />
+        <Clouds variant="cta" />
         <FinalCta whatsapp={site.whatsappNumber} />
       </main>
       <SiteFooter site={site} services={home.services} />

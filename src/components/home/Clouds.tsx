@@ -9,7 +9,8 @@ import type { CSSProperties } from "react";
  * overlapping puffs drifting in it (no hard-edged blobs, no visible seams):
  *
  *  - "hero"  → divider below the dark hero/globe sections: night fades into ivory.
- *  - "cta"   → faint sage wisps at the top of the final CTA (inside its padding).
+ *  - "cta"   → divider above the final call: the gallery's sage fades into night.
+ *              No puffs: light fog over a dark section reads as grey smoke.
  *
  * Puffs drift with scroll (data-speed); the motion engine caps the drift at
  * ±48px and every puff stays well inside its bank.
@@ -18,7 +19,6 @@ type Puff = { s: number; l?: string; r?: string; t: number | string; w: string; 
 
 const IVORY = "#F7F7F2";
 const FOG = (a: number) => `rgba(247,247,242,${a})`;
-const SAGE = "#E9EFD9";
 
 // Very wide, faint puffs (positioned as % of the band height) that sit where
 // the fade is already light, so they add texture without grey blotches.
@@ -38,11 +38,10 @@ const HERO_FADE =
   "linear-gradient(in oklab 180deg, #0B1A15 0%, #0D1E18 10%, #132A21 20%, #1D3B2F 30%, #2F5445 40%, " +
   "#4D7262 50%, #7A9886 60%, #A9BDA9 70%, #D0DBCB 78%, #EAEEE4 86%, #F7F7F2 93%)";
 
-const CTA_PUFFS: Puff[] = [
-  { s: 0.15, l: "-15%", t: -110, w: "65%", h: 220, color: SAGE },
-  { s: 0.25, r: "-15%", t: -120, w: "65%", h: 230, color: SAGE },
-  { s: 0.08, l: "20%", t: -130, w: "60%", h: 220, color: SAGE },
-];
+/** Sage → night: the hero fade's green ramp in reverse, so both transitions match. */
+const CTA_FADE =
+  "linear-gradient(in oklab 180deg, #E9EFD9 7%, #DCE5CF 14%, #C2D2B6 22%, #A9BDA9 30%, #7A9886 40%, " +
+  "#4D7262 50%, #2F5445 60%, #1D3B2F 70%, #132A21 80%, #0D1E18 90%, #0B1A15 100%)";
 
 function Puffs({ puffs }: { puffs: Puff[] }) {
   return puffs.map((p, i) => (
@@ -69,9 +68,6 @@ export function Clouds({ variant }: { variant: "hero" | "cta" }) {
     );
   }
 
-  return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[200px] overflow-hidden">
-      <Puffs puffs={CTA_PUFFS} />
-    </div>
-  );
+  // Starts in the gallery's sage, ends in the final call's night colour.
+  return <div aria-hidden="true" className="pointer-events-none h-[clamp(200px,24vw,340px)]" style={{ background: CTA_FADE }} />;
 }

@@ -2,7 +2,6 @@ import { whatsappHref } from "@/lib/site";
 import { Cta } from "@/components/ui/Cta";
 import { Icon } from "@/components/ui/Icon";
 import { RunwayScene } from "@/components/motion/RunwayScene";
-import { Clouds } from "./Clouds";
 
 /**
  * "Gate open · final call" — the closing call to action, set over an animated
@@ -13,12 +12,11 @@ export function FinalCta({ whatsapp }: { whatsapp: string }) {
     <section
       data-fp
       aria-labelledby="cta-title"
-      className="relative grid min-h-[min(92vh,960px)] place-items-center overflow-hidden bg-[linear-gradient(180deg,#0B1A15_0%,#10261E_55%,#0B1A15_100%)] px-[clamp(20px,4vw,56px)] pb-[clamp(220px,30vh,320px)] pt-[clamp(120px,12vw,180px)] text-ivory"
+      className="relative grid min-h-[min(92vh,960px)] place-items-center overflow-hidden bg-[linear-gradient(180deg,#0B1A15_0%,#10261E_55%,#0B1A15_100%)] px-[clamp(20px,4vw,56px)] pb-[clamp(220px,30vh,320px)] pt-[clamp(72px,8vw,120px)] text-ivory"
     >
       <RunwayScene className="absolute inset-0" />
       {/* Soft scrim behind the text so it always reads over the scene. */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_42%_at_50%_42%,rgba(11,26,21,.7)_0%,rgba(11,26,21,0)_100%)]" />
-      <Clouds variant="cta" />
       <div className="relative z-[2] flex max-w-[1000px] flex-col items-center gap-7 text-center">
         <span data-reveal className="font-mono text-xs font-medium leading-none tracking-[.3em] text-amber">GATE OPEN · FINAL CALL</span>
         <h2
