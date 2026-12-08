@@ -286,10 +286,6 @@ export function GlobeJourney({ destinations, tours }: { destinations: Destinatio
               {card}
             </div>
           </div>
-          {/* Progress bar along the bottom. */}
-          <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-0.5 bg-ivory/10">
-            <div className="h-full bg-lime transition-[width] duration-500 ease-out-expo" style={{ width: `${((step + 1) / n) * 100}%` }} />
-          </div>
         </div>
       ) : (
         <div className="relative flex flex-col gap-7 px-[clamp(20px,4vw,56px)] pb-[clamp(56px,8vw,96px)] pt-[clamp(64px,9vw,110px)]">
