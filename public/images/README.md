@@ -24,7 +24,6 @@ overwrite the file with the same name.
 
 | File | Shows | Size |
 |---|---|---|
-| `cta/poster.jpg` | Behind "Your next adventure starts here". Also the still image under the background video (see `public/videos/README.md`) | landscape, at least 2400 px wide, dark or moody works best |
 
 ## Social sharing
 

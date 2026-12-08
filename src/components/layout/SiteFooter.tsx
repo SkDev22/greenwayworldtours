@@ -65,8 +65,8 @@ export function SiteFooter({ site, services }: { site: SiteSettings; services: S
               <a href={`tel:${site.phoneE164}`} className="inline-block py-1 text-[15px] font-bold text-ivory hover:text-lime">
                 {site.phoneDisplay}
               </a>
-              <a href={`mailto:${site.email}`} className="inline-block break-all py-1 text-sm text-ivory/85 hover:text-lime">
-                {site.email}
+              <a href={`mailto:${site.email}`} className="inline-block py-1 [overflow-wrap:anywhere] text-sm text-ivory/85 hover:text-lime">
+                {site.email.split("@")[0]}@<wbr />{site.email.split("@")[1]}
               </a>
               <address className="text-sm not-italic leading-normal text-ivory/70">
                 {site.address.map((line, i) => (
@@ -80,7 +80,7 @@ export function SiteFooter({ site, services }: { site: SiteSettings; services: S
         </div>
         <div
           aria-hidden="true"
-          className="overflow-hidden whitespace-nowrap text-center font-sans text-[clamp(64px,15vw,230px)] font-extrabold leading-[.8] tracking-[.04em] text-transparent [-webkit-text-stroke:1px_rgba(183,223,98,.35)]"
+          className="overflow-hidden whitespace-nowrap text-center font-sans text-[clamp(40px,12.6vw,230px)] font-extrabold min-[1024px]:text-[clamp(64px,15vw,230px)] leading-[.8] tracking-[.04em] text-transparent [-webkit-text-stroke:1px_rgba(183,223,98,.35)]"
         >
           GREENWAY
         </div>
@@ -135,8 +135,8 @@ export function CompactFooter({
           <a href={`tel:${site.phoneE164}`} className="inline-block py-1 font-bold text-ivory hover:text-lime">
             {site.phoneDisplay}
           </a>
-          <a href={`mailto:${site.email}`} className="inline-block break-all py-1 text-ivory/85 hover:text-lime">
-            {site.email}
+          <a href={`mailto:${site.email}`} className="inline-block py-1 [overflow-wrap:anywhere] text-ivory/85 hover:text-lime">
+            {site.email.split("@")[0]}@<wbr />{site.email.split("@")[1]}
           </a>
         </div>
         <div className="flex basis-full flex-wrap justify-between gap-4 border-t border-ivory/12 pt-5 text-[13px] text-ivory/70">

@@ -14,21 +14,29 @@ import type { CSSProperties } from "react";
  * Puffs drift with scroll (data-speed); the motion engine caps the drift at
  * ±48px and every puff stays well inside its bank.
  */
-type Puff = { s: number; l?: string; r?: string; t: number; w: string; h: number; color?: string };
+type Puff = { s: number; l?: string; r?: string; t: number | string; w: string; h: number | string; color?: string };
 
 const IVORY = "#F7F7F2";
 const FOG = (a: number) => `rgba(247,247,242,${a})`;
 const SAGE = "#E9EFD9";
 
-// Wide, low-contrast puffs that sit in the lower half where the fade is
-// already light, plus a couple of faint high wisps.
+// Very wide, faint puffs (positioned as % of the band height) that sit where
+// the fade is already light, so they add texture without grey blotches.
 const HERO_PUFFS: Puff[] = [
-  { s: 0.06, l: "-20%", t: 150, w: "75%", h: 230, color: FOG(0.95) },
-  { s: 0.12, l: "18%", t: 175, w: "70%", h: 210, color: FOG(0.95) },
-  { s: 0.18, r: "-22%", t: 140, w: "72%", h: 240, color: FOG(0.95) },
-  { s: 0.28, l: "4%", t: 95, w: "48%", h: 120, color: FOG(0.3) },
-  { s: 0.34, r: "8%", t: 85, w: "44%", h: 110, color: FOG(0.26) },
+  { s: 0.05, l: "-30%", t: "48%", w: "95%", h: "60%", color: FOG(0.55) },
+  { s: 0.1, l: "15%", t: "55%", w: "85%", h: "55%", color: FOG(0.5) },
+  { s: 0.15, r: "-30%", t: "44%", w: "90%", h: "62%", color: FOG(0.55) },
+  { s: 0.24, l: "8%", t: "30%", w: "60%", h: "34%", color: FOG(0.12) },
+  { s: 0.3, r: "6%", t: "26%", w: "55%", h: "32%", color: FOG(0.1) },
 ];
+
+/**
+ * Eased night → ivory fade. Interpolated in oklab through deep green and sage
+ * (not neutral grey), with many stops so there is no visible banding or edge.
+ */
+const HERO_FADE =
+  "linear-gradient(in oklab 180deg, #0B1A15 0%, #0D1E18 10%, #132A21 20%, #1D3B2F 30%, #2F5445 40%, " +
+  "#4D7262 50%, #7A9886 60%, #A9BDA9 70%, #D0DBCB 78%, #EAEEE4 86%, #F7F7F2 93%)";
 
 const CTA_PUFFS: Puff[] = [
   { s: 0.15, l: "-15%", t: -110, w: "65%", h: 220, color: SAGE },
@@ -51,10 +59,12 @@ export function Clouds({ variant }: { variant: "hero" | "cta" }) {
   if (variant === "hero") {
     // Ends in solid ivory, so the join to the next section is invisible.
     return (
-      <div aria-hidden="true" className="pointer-events-none relative h-[clamp(240px,28vw,340px)] overflow-hidden bg-night">
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(247,247,242,0)_0%,rgba(247,247,242,.06)_30%,rgba(247,247,242,.45)_62%,rgba(247,247,242,.9)_82%,#F7F7F2_94%)]" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none relative h-[clamp(320px,38vw,520px)] overflow-hidden"
+        style={{ background: HERO_FADE }}
+      >
         <Puffs puffs={HERO_PUFFS} />
-        <div className="absolute inset-x-0 bottom-0 h-8 bg-ivory" />
       </div>
     );
   }
