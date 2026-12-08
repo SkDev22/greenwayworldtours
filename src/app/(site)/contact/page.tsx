@@ -94,7 +94,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
 
         {/* Quick channels overlap the hero edge. */}
         <section aria-label="Ways to reach us" className="relative z-[2] -mt-[clamp(64px,7vw,96px)] px-[clamp(20px,4vw,56px)]">
-          <ul className="site-container m-0 grid list-none grid-cols-1 gap-3 p-0 min-[640px]:grid-cols-3 min-[640px]:gap-4">
+          <ul className="site-container my-0 grid list-none grid-cols-1 gap-3 p-0 min-[640px]:grid-cols-3 min-[640px]:gap-4">
             {channels.map((c) => (
               <li key={c.label}>
                 <a
