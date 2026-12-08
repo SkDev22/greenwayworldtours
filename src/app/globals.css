@@ -1,0 +1,284 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Greenway World Tours — design tokens (from the Claude Design handoff)
+   ========================================================================== */
+@theme {
+  /* Brand greens */
+  --color-forest: #17352d; /* primary text, dark surfaces */
+  --color-forest-2: #1f4537;
+  --color-deep: #10281f;
+  --color-night: #0b1a15; /* deepest background */
+  --color-footer: #12291f;
+  --color-board: #10241d; /* departures board */
+  --color-board-cell: #0e211b;
+  /* Accents */
+  --color-lime: #b7df62; /* CTAs, flight paths */
+  --color-olive: #86a94b;
+  --color-moss: #5e7a2e;
+  --color-amber: #f2a541; /* sunset highlights, focus ring */
+  --color-rust: #b8690f;
+  --color-teal: #1f6f78; /* ocean / emphasis */
+  --color-mist: #dcebea;
+  --color-star: #e0921f;
+  /* Neutrals */
+  --color-ivory: #f7f7f2; /* page background */
+  --color-paper: #fdfdf9; /* cards */
+  --color-postcard: #fdfcf6;
+  --color-sage: #e9efd9; /* soft panels */
+  --color-muted: #4a5e55; /* secondary text (AA on ivory) */
+  --color-danger: #b42318;
+
+  /* Type */
+  --font-serif: var(--font-instrument), Georgia, serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-hand: var(--font-caveat), cursive;
+  --font-icon: var(--font-icons);
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Layout */
+  --container-site: 1360px;
+}
+
+/* ------------------------------------------------------------------ base */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    background: var(--color-ivory);
+    color: var(--color-forest);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  button {
+    cursor: pointer;
+  }
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+  }
+  select option {
+    color: var(--color-forest);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--color-lime);
+    color: var(--color-forest);
+  }
+  input[type="range"] {
+    accent-color: var(--color-teal);
+  }
+}
+
+/* ------------------------------------------------------------ utilities */
+@layer components {
+  /* Material Symbols ligature icon */
+  .icon {
+    font-family: var(--font-icon);
+    font-weight: 400;
+    font-style: normal;
+    line-height: 1;
+    letter-spacing: 0;
+    text-transform: none;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    display: inline-block;
+    font-feature-settings: "liga";
+    -webkit-font-feature-settings: "liga";
+    user-select: none;
+  }
+  .icon-fill {
+    font-variation-settings: "FILL" 1;
+  }
+
+  /* Horizontal swipe rows without a visible scrollbar. */
+  .no-scrollbar {
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Page-width container */
+  .site-container {
+    max-width: var(--container-site);
+    margin-inline: auto;
+  }
+  .site-px {
+    padding-inline: clamp(20px, 4vw, 56px);
+  }
+
+  /* Image placeholder: diagonal hatch over a two-colour gradient. */
+  .photo-ph {
+    background:
+      repeating-linear-gradient(135deg, rgb(23 53 45 / 0.07) 0 1px, transparent 1px 12px),
+      linear-gradient(160deg, var(--c1, #c9d8b4), var(--c2, #4c7a55));
+  }
+  .photo-ph-light {
+    background:
+      repeating-linear-gradient(135deg, rgb(247 247 242 / 0.06) 0 1px, transparent 1px 12px),
+      linear-gradient(170deg, var(--c1, #c9d8b4), var(--c2, #4c7a55));
+  }
+
+  /* Boarding-pass barcode */
+  .barcode {
+    background: repeating-linear-gradient(
+      90deg,
+      var(--color-forest) 0 2px,
+      transparent 2px 4px,
+      var(--color-forest) 4px 5px,
+      transparent 5px 8px,
+      var(--color-forest) 8px 11px,
+      transparent 11px 13px
+    );
+  }
+
+  /* Ink-stamp texture mask (passport stamps). */
+  .stamp-ink {
+    -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='7'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -3.4 2.6'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='7'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -3.4 2.6'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+
+  /* Paper grain over the whole page. */
+  .grain {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
+  }
+
+  /* Starfield in dark hero sections. */
+  .stars {
+    background-image:
+      radial-gradient(rgb(247 247 242 / 0.9) 0.8px, transparent 1.2px),
+      radial-gradient(rgb(247 247 242 / 0.6) 0.6px, transparent 1px);
+    background-size: 190px 170px, 110px 130px;
+    background-position: 0 0, 60px 40px;
+  }
+
+  /* CTA arrow → plane morph on hover/focus. */
+  .cta-glyph {
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+    width: 1em;
+    height: 1em;
+  }
+  .cta-glyph > span {
+    position: absolute;
+    inset: 0;
+    transition:
+      translate 0.45s var(--ease-out-expo),
+      opacity 0.3s;
+  }
+  .cta-glyph > .cta-plane {
+    opacity: 0;
+    translate: -140% 40%;
+    rotate: 45deg;
+  }
+  .cta:hover .cta-glyph > .cta-arrow,
+  .cta:focus-visible .cta-glyph > .cta-arrow {
+    translate: 140% -40%;
+    opacity: 0;
+  }
+  .cta:hover .cta-glyph > .cta-plane,
+  .cta:focus-visible .cta-glyph > .cta-plane {
+    translate: 0 0;
+    opacity: 1;
+  }
+
+  /* Soft cloud puff used by the parallax cloud dividers. */
+  /* Soft fog puff: no solid core, long falloff, so puffs merge into a mist
+     instead of reading as separate white blobs. */
+  .cloud {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      var(--cloud, #f7f7f2) 0%,
+      color-mix(in srgb, var(--cloud, #f7f7f2) 70%, transparent) 30%,
+      color-mix(in srgb, var(--cloud, #f7f7f2) 30%, transparent) 62%,
+      transparent 100%
+    );
+  }
+}
+
+/* Initial states for scroll/entrance animations. Only applied when JS is
+   running and motion is allowed (html.js, set by an early inline script), so
+   content is never hidden for no-JS visitors or reduced-motion users. */
+html.js:not(.rm) [data-reveal]:not([data-shown]),
+html.js:not(.rm) [data-stamp]:not([data-shown]) {
+  opacity: 0;
+}
+html.js:not(.rm) [data-wordin]:not([data-shown]) .gw-word {
+  translate: 0 105%;
+}
+
+/* Hero window shade: cabin-plastic blind with ridges, slides up once on load.
+   Paused while the first-visit intro plays; skipped for reduced motion. */
+.gw-shade {
+  background:
+    repeating-linear-gradient(180deg, rgb(11 26 21 / 0.06) 0 2px, transparent 2px 22px),
+    linear-gradient(180deg, #eef2e6, #cfd8c5);
+  box-shadow: inset 0 -10px 18px rgb(11 26 21 / 0.18);
+  animation: gw-shade-open 1.5s cubic-bezier(0.7, 0, 0.2, 1) 0.5s both;
+}
+.gw-shade::after {
+  /* Pull tab */
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  width: 34%;
+  height: 8px;
+  translate: -50% 0;
+  border-radius: 8px;
+  background: rgb(11 26 21 / 0.25);
+}
+html.gw-intro .gw-shade {
+  animation-play-state: paused;
+}
+@keyframes gw-shade-open {
+  0% { transform: translateY(0); }
+  18% { transform: translateY(6%); }
+  100% { transform: translateY(-102%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gw-shade { display: none; }
+}
+
+/* When the custom compass cursor is active, hide the system cursor. */
+html.gw-cursor,
+html.gw-cursor body,
+html.gw-cursor a,
+html.gw-cursor button,
+html.gw-cursor label,
+html.gw-cursor select,
+html.gw-cursor [data-cursor] {
+  cursor: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classic &amp; Cultural Tour — 7 days in Sri Lanka · Greenway World Tours</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&display=block">
+<style>
+body{margin:0;background:#F7F7F2;color:#17352D;font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#17352D;text-decoration:none}
+a:hover{color:#1F6F78}
+:focus-visible{outline:2px solid #F2A541;outline-offset:3px}
+::selection{background:#B7DF62;color:#17352D}
+input,select,textarea,button{font:inherit}
+</style>
+<script src="gw-motion.js"></script>
+</helmet>
+<div ref="{{ rootRef }}" style="position:relative;overflow-x:clip;background:#F7F7F2">
+
+<header style="position:fixed;top:0;left:0;right:0;z-index:50;padding:{{ navPad }};transition:padding .5s cubic-bezier(.16,1,.3,1)">
+  <nav aria-label="Primary" style="max-width:1360px;margin:0 auto;display:flex;align-items:center;gap:20px;padding:8px 8px 8px 18px;border-radius:999px;background:{{ navBg }};backdrop-filter:{{ navBlur }};-webkit-backdrop-filter:{{ navBlur }};border:1px solid {{ navBorder }};box-shadow:{{ navShadow }};color:{{ navFg }};transition:background .5s, box-shadow .5s, border-color .5s, color .5s">
+    <a href="Home.dc.html" data-route="→ HOME BASE" aria-label="Greenway World Tours home" style="display:flex;align-items:center;gap:10px;color:inherit;flex-shrink:0">
+      <svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true"><circle cx="17" cy="17" r="15.5" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2"></circle><ellipse cx="17" cy="17" rx="7" ry="15.5" stroke="currentColor" stroke-opacity=".25" stroke-width="1"></ellipse><path d="M8 26C8 15 15 8.5 27 8C27 19 20 26 8 26Z" fill="#B7DF62"></path><path d="M8.5 25.5C13 20 18.5 14.5 25 9.5" stroke="#17352D" stroke-width="1.4" stroke-dasharray="2.2 2.2" stroke-linecap="round"></path></svg>
+      <span style="display:flex;flex-direction:column;line-height:1"><span style="font:800 15px/1 Manrope,sans-serif;letter-spacing:.1em">GREENWAY</span><span style="font:500 8.5px/1 Manrope,sans-serif;letter-spacing:.44em;margin-top:5px;opacity:.8">WORLD TOURS</span></span>
+    </a>
+    <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+      <ul style="list-style:none;margin:0 0 0 18px;padding:0;display:flex;gap:4px">
+        <sc-for list="{{ navLinks }}" as="l" hint-placeholder-count="6">
+          <li><a href="{{ l.href }}" aria-current="{{ l.current }}" style="display:block;padding:10px 14px;border-radius:999px;color:inherit;font-size:14px;font-weight:600;opacity:{{ l.op }}" style-hover="opacity:1;background:rgba(183,223,98,.16)">{{ l.label }}</a></li>
+        </sc-for>
+      </ul>
+    </sc-if>
+    <div style="flex:1"></div>
+    <a href="Plan Your Trip.dc.html?tour=classic" data-route="CMB → YOUR TRIP" data-magnetic style="display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 22px;border-radius:999px;background:#B7DF62;color:#17352D;font-weight:700;font-size:14px;white-space:nowrap">{{ planLabel }}</a>
+    <sc-if value="{{ isCompact }}" hint-placeholder-val="{{ false }}">
+      <a href="Home.dc.html" aria-label="Menu" style="width:46px;height:46px;border-radius:50%;border:1px solid {{ navBorder }};color:inherit;display:grid;place-items:center"><span style="font-family:'Material Symbols Rounded';font-weight:400;line-height:1;letter-spacing:0;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:22px">menu</span></a>
+    </sc-if>
+  </nav>
+</header>
+
+<main>
+<section data-screen-label="Tour / Hero" style="position:relative;min-height:92svh;display:flex;flex-direction:column;justify-content:flex-end;color:#F7F7F2;overflow:hidden;background:#0B1A15">
+  <sc-for list="{{ shots }}" as="g" hint-placeholder-count="1">
+    <div aria-hidden="{{ g.hidden }}" style="position:absolute;inset:0;opacity:{{ g.op }};transform:{{ g.tf }};transition:opacity 1s, transform 6s cubic-bezier(.16,1,.3,1);background:repeating-linear-gradient(135deg, rgba(247,247,242,.05) 0 1px, transparent 1px 14px), linear-gradient(170deg, {{ g.c1 }}, {{ g.c2 }})"></div>
+  </sc-for>
+  <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(11,26,21,.55) 0%, rgba(11,26,21,0) 30%, rgba(11,26,21,.25) 55%, rgba(11,26,21,.92) 100%)"></div>
+  <span style="position:absolute;right:clamp(20px,4vw,56px);top:120px;padding:7px 11px;border-radius:8px;background:rgba(11,26,21,.55);font:500 10px/1 'JetBrains Mono',monospace;letter-spacing:.16em">PHOTO · {{ shotName }}</span>
+  <div style="position:relative;max-width:1360px;width:100%;margin:0 auto;box-sizing:border-box;padding:140px clamp(20px,4vw,56px) clamp(32px,5vw,56px);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:32px">
+    <div style="flex:1 1 560px;min-width:0;display:flex;flex-direction:column;gap:22px">
+      <nav aria-label="Breadcrumb" style="font:500 11px/1 'JetBrains Mono',monospace;letter-spacing:.16em;color:rgba(247,247,242,.78)"><ol style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px"><li><a href="Home.dc.html" style="color:inherit">HOME</a></li><li aria-hidden="true">/</li><li><a href="Tours.dc.html" style="color:inherit">TOURS</a></li><li aria-hidden="true">/</li><li aria-current="page" style="color:#B7DF62">CLASSIC &amp; CULTURAL</li></ol></nav>
+      <div style="display:flex;align-items:center;gap:14px;font:600 13px/1 'JetBrains Mono',monospace;letter-spacing:.18em"><span style="color:#B7DF62">GW 101</span><span>CMB</span><span style="flex:0 0 60px;border-top:1.5px dashed rgba(247,247,242,.6)"></span><span style="font-family:'Material Symbols Rounded';font-weight:400;line-height:1;letter-spacing:0;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:18px;rotate:90deg">flight</span><span style="flex:0 0 60px;border-top:1.5px dashed rgba(247,247,242,.6)"></span><span>CMB</span></div>
+      <h1 data-wordin style="margin:0;font:400 clamp(56px,8vw,128px)/.92 'Instrument Serif',serif;letter-spacing:-.025em">Classic &amp; <em style="font-style:italic;color:#B7DF62">Cultural</em> Tour</h1>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <span style="display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;background:rgba(247,247,242,.12);border:1px solid rgba(247,247,242,.25);font:500 12px/1 'JetBrains Mono',monospace;letter-spacing:.12em;backdrop-filter:blur(10px)"><span style="font-family:'Material Symbols Rounded';font-weight:400;line-height:1;letter-spacing:0;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:16px">schedule</span>7 DAYS · 6 NIGHTS</span>
+        <span style="display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;background:rgba(247,247,242,.12);border:1px solid rgba(247,247,242,.25);font:500 12px/1 'JetBrains Mono',monospace;letter-spacing:.12em;backdrop-filter:blur(10px)"><span style="font-family:'Material Symbols Rounded';font-weight:400;line-height:1;letter-spacing:0;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:16px">airline_seat_recline_extra</span>CLASS · CULTURE &amp; ADVENTURE</span>
+        <span style="display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;background:#B7DF62;color:#17352D;font:600 12px/1 'JetBrains Mono',monospace;letter-spacing:.12em">STARTING FROM USD —</span>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-end">
+      <span style="font:500 11px/1 'JetBrains Mono',monospace;letter-spacing:.18em;color:rgba(247,247,242,.78)">{{ shotCount }}</span>
+      <div role="tablist" aria-label="Tour photos" style="display:flex;gap:8px">
+        <sc-for list="{{ shots }}" as="g" hint-placeholder-count="5">
+          <button role="tab" aria-selected="{{ g.on }}" aria-label="{{ g.name }}" onClick="{{ g.pick }}" data-cursor="View" style="width:clamp(48px,5vw,76px);height:clamp(60px,6.4vw,96px);border-radius:12px;padding:0;cursor:pointer;border:2px solid {{ g.bd }};background:repeating-linear-gradient(135deg, rgba(247,247,242,.06) 0 1px, transparent 1px 8px), linear-gradient(170deg, {{ g.c1 }}, {{ g.c2 }});transform:{{ g.lift }};transition:transform .4s cubic-bezier(.16,1,.3,1), border-color .3s"></button>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div style="max-width:1360px;margin:0 auto;padding:0 clamp(20px,4vw,56px);display:flex;flex-wrap:wrap;gap:clamp(32px,5vw,72px);align-items:flex-start">
+  <div style="flex:1 1 620px;min-width:0;display:flex;flex-direction:column">
+
+    <section data-screen-label="Tour / Overview" style="padding:clamp(64px,7vw,100px) 0 56px;display:flex;flex-direction:column;gap:28px;border-bottom:1px solid rgba(23,53,45,.12)">
+      <div data-reveal style="display:flex;align-items:center;gap:14px;font:500 12px/1 'JetBrains Mono',monospace;letter-spacing:.22em;text-transform:uppercase;color:#4A5E55"><span style="color:#1F6F78">01</span><span style="width:40px;height:1px;background:currentColor;opacity:.5"></span>Overview</div>
+      <h2 data-reveal style="margin:0;font:400 clamp(36px,4vw,60px)/1.02 'Instrument Serif',serif;letter-spacing:-.02em;text-wrap:balance">The whole island in <em style="font-style:italic;color:#1F6F78">seven unforgettable days.</em></h2>
+      <p data-reveal style="margin:0;font-size:clamp(17px,1.35vw,20px);line-height:1.65;max-width:62ch;text-wrap:pretty">Experience the beauty, culture, wildlife and beaches of Sri Lanka on an unforgettable journey filled with history, nature, adventure and relaxation.</p>
+      <dl data-stagger="70" style="margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px">
+        <div style="padding:18px;border-radius:18px;background:#E9EFD9;display:flex;flex-direction:column;gap:8px"><dt style="font:500 10px/1 'JetBrains Mono',monospace;letter-spacing:.2em;color:#4A5E55">FLIGHT TIME</dt><dd style="margin:0;font-weight:700">7 days / 6 nights</dd></div>
+        <div style="padding:18px;border-radius:18px;background:#E9EFD9;display:flex;flex-direction:column;gap:8px"><dt style="font:500 10px/1 'JetBrains Mono',monospace;letter-spacing:.2em;color:#4A5E55">BOARDS AT</dt><dd style="margin:0;font-weight:700">Airport · Negombo</dd></div>
+        <div style="padding:18px;border-radius:18px;background:#E9EFD9;display:flex;flex-direction:column;gap:8px"><dt style="font:500 10px/1 'JetBrains Mono',monospace;letter-spacing:.2em;color:#4A5E55">LANDS AT</dt><dd style="margin:0;font-weight:700">Colombo · Departure</dd></div>
+        <div style="padding:18px;border-radius:18px;background:#E9EFD9;display:flex;flex-direction:column;gap:8px"><dt style="font:500 10px/1 'JetBrains Mono',monospace;letter-spacing:.2em;color:#4A5E55">TRAVEL STYLE</dt><dd style="margin:0;font-weight:700">Private, chauffeur-guided</dd></div>
+      </dl>
+    </section>
+
+    <section data-screen-label="Tour / Highlights" style="padding:56px 0;display:flex;flex-direction:column;gap:36px;border-bottom:1px solid rgba(23,53,45,.12)">
+      <div data-reveal style="display:flex;align-items:center;gap:14px;font:500 12px/1 'JetBrains Mono',monospace;letter-spacing:.22em;text-transform:uppercase;color:#4A5E55"><span style="color:#1F6F78">02</span><span style="width:40px;height:1px;background:currentColor;opacity:.5"></span>Highlights · 10 stamps</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:28px 16px;justify-items:center">
+        <sc-for list="{{ highlights }}" as="h" hint-placeholder-count="10">
+          <div data-stamp="{{ h.delay }}" style="width:128px;height:{{ h.h }};border-radius:{{ h.radius }};border:2.5px solid {{ h.c }};color:{{ h.c }};position:relative;display:grid;place-items:center;text-align:center;transform:rotate({{ h.rot }});box-sizing:border-box;padding:12px">
+            <div style="position:absolute;inset:6px;border-radius:{{ h.radius }};border:1.2px dashed currentColor;opacity:.8"></div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:5px">
+              <span style="font:600 8.5px/1 'JetBrains Mono',monospace;letter-spacing:.2em">{{ h.no }}</span>
+              <span style="font:800 11.5px/1.1 Manrope,sans-serif;letter-spacing:.05em;text-transform:uppercase">{{ h.name }}</span>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <section data-screen-label="Tour / Itinerary" style="padding:56px 0;display:flex;flex-direction:column;gap:36px;border-bottom:1px solid rgba(23,53,45,.12)">
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <div data-reveal style="display:flex;align-items:center;gap:14px;font:500 12px/1 'JetBrains Mono',monospace;letter-spacing:.22em;text-transform:uppercase;color:#4A5E55"><span style="color:#1F6F78">03</span><span style="width:40px;height:1px;background:currentColor;opacity:.5"></span>Flight plan · Day by day</div>
+        <h2 data-reveal style="margin:0;font:400 clamp(36px,4vw,60px)/1.02 'Instrument Serif',serif;letter-spacing:-.02em">Your route, <em style="font-style:italic;color:#1F6F78">stop by stop.</em></h2>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
+        <div style="flex:1 1 280px;position:sticky;top:96px;border-radius:28px;background:#DCEBEA;overflow:hidden;padding:12px;box-sizing:border-box">
+          <div style="display:flex;justify-content:space-between;padding:8px 10px 0;font:500 10px/1 'JetBrains Mono',monospace;letter-spacing:.18em;color:#1F6F78"><span>SRI LANKA · ROUTE GW 101</span><span>{{ dayTag }}</span></div>
+          <svg ref="{{ mapRef }}" role="img" aria-label="Map of Sri Lanka showing the tour route from Negombo through Sigiriya, Kandy, Nuwara Eliya, Ella, Yala, Mirissa and Galle to Colombo" style="width:100%;height:auto;display:block;aspect-ratio:400/620"></svg>
+        </div>
+        <ol style="flex:1.2 1 320px;min-width:0;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;position:relative">
+          <sc-for list="{{ days }}" as="d" hint-placeholder-count="7">
+            <li data-day="{{ d.n }}" style="position:relative;padding:0 0 28px 44px">
+              <span aria-hidden="true" style="position:absolute;left:13px;top:30px;bottom:0;border-left:2px dashed {{ d.line }}"></span>
+              <span aria-hidden="true" style="position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:{{ d.dotBg }};color:{{ d.dotFg }};font:600 10px/1 'JetBrains Mono',monospace;transition:all .4s">{{ d.n }}</span>
+              <button onClick="{{ d.pick }}" aria-current="{{ d.current }}" style="width:100%;text-align:left;border:1px solid {{ d.bd }};background:{{ d.bg }};border-radius:20px;padding:20px 22px;cursor:pointer;color:#17352D;display:flex;flex-direction:column;gap:10px;transition:all .45s cubic-bezier(.16,1,.3,1);box-shadow:{{ d.shadow }}">
+                <span style="font:500 10px/1 'JetBrains Mono',monospace;letter-spacing:.2em;color:#1F6F78">DAY {{ d.nn }} · {{ d.code }}</span>
+                <span style="font:400 26px/1.1 'Instrument Serif',serif">{{ d.title }}</span>
+                <span style="font-size:15px;line-height:1.6;color:#4A5E55">{{ d.desc }}</span>
+              </button>
+            </li>
+          </sc-for>
+        </ol>
+      </div>
+    </section>
+
+    <section data-screen-label="Tour / Inclusions" style="padding:56px 0;display:flex;flex-direction:column;gap:28px;border-bottom:1px solid rgba(23,53,45,.12)">
+      <div data-reveal style="display:flex;align-items:center;gap:14px;font:500 12px/1 'JetBrains Mono',monospace;letter-spacing:.22em;text-transform:uppercase;color:#4A5E55"><span style="color:#1F6F78">04</span><span style="width:40px;height:1px;background:currentColor;opacity:.5"></span>Baggage allowance</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">
+        <div style="padding:26px;border-radius:22px;background:#FDFDF9;border:1px solid rgba(23,53,45,.1);display:flex;flex-direction:column;gap:16px">
+          <h3 style="margin:0;font:400 28px/1 'Instrument Serif',serif">Included</h3>
+          <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px">
+            <sc-for list="{{ incl }}" as="i" hint-placeholder-count="5"><li style="display:flex;gap:12px;font-size:15px;line-height:1.5"><span style="font-family:'Material Symbols Rounded';font-weight:400;line-height:1;letter-spacing:0;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:20px;color:#5E7A2E">check_circle</span>{{ i }}</li></sc-for>
+          </ul>
+        </div>
+        <div style="padding:26px;border-radius:22px;background:#FDFDF9;border:1px solid rgba(23,53,45,.1);display:flex;flex-direction:column;gap:16px">
+          <h3 style="margin:0;font:400 28px/1 'Instrument Serif',serif">Not included</h3>
+          <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px">
+            <sc-for list="{{ excl }}" as="i" hint-placeholder-count="4"><li style="display:flex;gap:12px;font-size:15px;line-height:1.5"><span style="font-family:'Material Symbols Rounded';font-weight:400;line-height:1;letter-spacing:0;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:20px;color:#B8690F">cancel</span>{{ i }}</li></sc-for>
+          </ul>
+        </div>
+      </div>
+      <span style="font:500 11px/1.5 'JetBrains Mono',monospace;letter-spacing:.1em;color:#4A5E55">[Placeholder] Confirm inclusions &amp; exclusions with operations before publishing.</span>
+    </section>
+
+    <section data-screen-label="Tour / Accommodation" style="padding:56px 0;display:flex;flex-direction:column;gap:28px;border-bottom:1px solid rgba(23,53,45,.12)">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px">
+        <div data-reveal style="display:flex;align-items:center;gap:14px;font:500 12px/1 'JetBrains Mono',monospace;letter-spacing:.22em;text-transform:uppercase;color:#4A5E55"><span style="color:#1F6F78">05</span><span style="width:40px;height:1px;background:currentColor;opacity:.5"></span>Where you'll stay</div>
+        <div role="tablist" aria-label="Hotel class" style="display:flex;gap:4px;padding:4px;border-radius:999px;background:#E9EFD9">
+          <sc-for list="{{ classes }}" as="c" hint-placeholder-count="3"><button role="tab" aria-selected="{{ c.on }}" onClick="{{ c.pick }}" style="height:38px;padding:0 16px;border-radius:999px;border:0;background:{{ c.bg }};color:{{ c.fg }};font-weight:700;font-size:13px;cursor:pointer;box-shadow:{{ c.sh }};transition:all .3s">{{ c.label }}</button></sc-for>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">
+        <sc-for list="{{ hotels }}" as="h" hint-placeholder-count="3">
+          <div style="border-radius:22px;overflow:hidden;background:#FDFDF9;border:1px solid rgba(23,53,45,.1)">
+            <div style="height:150px;position:relative;background:repeating-linear-gradient(135deg, rgba(23,53,45,.07) 0 1px, transparent 1px 12px), linear-gradient(160deg, {{ h.c1 }}, {{ h.c2 }})"><span style="position:absolute;left:12px;bottom:12px;padding:5px 8px;border-radius:6px;background:rgba(253,253,249,.88);font:500 9.5px/1.2 'JetBrains Mono',monospace;letter-spacing:.12em">PHOTO · HOTEL</span></div>
+            <div style="padding:18px;display:flex;flex-direction:column;gap:6px"><span style="font:500 10px/1 'JetBrains Mono',monospace;letter-spacing:.18em;color:#1F6F78">{{ h.where }} · {{ h.nights }}</span><span style="font:400 24px/1.1 'Instrument Serif',serif">{{ h.name }}</span><span style="font-size:13px;color:#4A5E55">{{ h.stars }}</span></div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <section data-screen-label="Tour / FAQ" style="padding:56px 0;display:flex;flex-direction:column;gap:24px;border-bottom:1px solid rgba(23,53,45,.12)">
+      <div data-reveal style="display:flex;align-items:center;gap:14px;font:500 12px/1 'JetBrains Mono',monospace;letter-spacing:.22em;text-transform:uppercase;color:#4A5E55"><span style="color:#1F6F78">06</span><span style="width:40px;height:1px;background:currentColor;opacity:.5"></span>Before you fly · FAQ</div>
+      <div style="display:flex;flex-direction:column;border-top:1px solid rgba(23,53,45,.16)">
+        <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="5">
+          <div style="border-bottom:1px solid rgba(23,53,45,.16)">
+            <h3 style="margin:0"><button onClick="{{ f.toggle }}" aria-expanded="{{ f.open }}" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0;border:0;background:transparent;color:#17352D;text-align:left;cursor:pointer;font:400 clamp(22px,2vw,28px)/1.2 'Instrument Serif',serif">{{ f.q }}<span style="flex-shrink:0;width:40px;height:40px;border-radius:50%;border:1px solid rgba(23,53,45,.2);display:grid;place-items:center;background:{{ f.iconBg }};color:{{ f.iconFg }};transition:all .4s"><span style="font-family:'Material Symbols Rounded';font-weight:400;line-height:1;letter-spacing:0;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:20px;transform:{{ f.rot }};transition:transform .4s cubic-bezier(.16,1,.3,1)">add</span></span></button></h3>
+            <div style="display:grid;grid-template-rows:{{ f.rows }};transition:grid-template-rows .5s cubic-bezier(.16,1,.3,1)"><div style="overflow:hidden"><p style="margin:0;padding:0 56px 24px 0;font-size:16px;line-height:1.65;color:#4A5E55">{{ f.a }}</p></div></div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+  </div>
+
+  <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+    <aside aria-label="Book this tour" style="flex:0 0 360px;position:sticky;top:100px;margin-top:-80px;z-index:4;padding-bottom:40px">
+      <div style="border-radius:26px;background:#FDFDF9;box-shadow:0 30px 70px rgba(23,53,45,.18);overflow:hidden">
+        <div style="display:flex;justify-content:space-between;padding:14px 22px;background:#17352D;color:#F7F7F2;font:500 10px/1 'JetBrains Mono',monospace;letter-spacing:.2em"><span>RESERVATION</span><span style="color:#B7DF62">GW 101</span></div>
+        <div style="padding:24px 24px 20px;display:flex;flex-direction:column;gap:6px">
+          <span style="font:500 10px/1 'JetBrains Mono',monospace;letter-spacing:.2em;color:#4A5E55">STARTING FROM · PER PERSON</span>
+          <span style="font:400 44px/1 'Instrument Serif',serif">USD —</span>
+          <span style="font-size:13px;color:#4A5E55">Final fare depends on dates, group size &amp; hotel class.</span>
+        </div>
+        <div style="border-top:2px dashed rgba(23,53,45,.2);margin:0 16px;position:relative"><span style="position:absolute;left:-30px;top:-13px;width:24px;height:24px;border-radius:50%;background:#F7F7F2"></span><span style="position:absolute;right:-30px;top:-13px;width:24px;height:24px;border-radius:50%;background:#F7F7F2"></span></div>
+        <div style="padding:20px 24px 24px;display:flex;flex-direction:column;gap:18px">
+          <label style="display:flex;flex-direction:column;gap:8px;position:relative">
+            <span style="font:500 10px/1 'JetBrains Mono',monospace;letter-spacing:.2em;color:#4A5E55">TRAVEL DATE</span>
+            <input type="date" onFocus="{{ focusDate }}" onBlur="{{ blurDate }}" style="border:0;border-bottom:1px solid rgba(23,53,45,.25);background:transparent;padding:10px 0;font-size:16px;font-weight:600;color:#17352D;outline:none">
+            <span aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0;height:2px;background:#1F6F78;transform:{{ dateLine }};transform-origin:0 50%;transition:transform .6s cubic-bezier(.16,1,.3,1)"></span>
+          </label>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span style="display:flex;flex-direction:column;gap:6px"><span style="font:500 10px/1 'JetBrains Mono',monospace;letter-spacing:.2em;color:#4A5E55">TRAVELLERS</span><span aria-live="polite" style="font-weight:700">{{ travLabel }}</span></span>
+            <span style="display:flex;gap:8px"><button onClick="{{ travDown }}" aria-label="Fewer travellers" style="width:40px;height:40px;border-radius:50%;border:1px solid rgba(23,53,45,.25);background:transparent;color:#17352D;display:grid;place-items:center;cursor:pointer"><span style="font-family:'Material Symbols Rounded';font-weight:400;line-height:1;letter-spacing:0;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:18px">remove</span></button><button onClick="{{ travUp }}" aria-label="More travellers" style="width:40px;height:40px;border-radius:50%;border:1px solid rgba(23,53,45,.25);background:transparent;color:#17352D;display:grid;place-items:center;cursor:pointer"><span style="font-family:'Material Symbols Rounded';font-weight:400;line-height:1;letter-spacing:0;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:18px">add</span></button></span>
+          </div>
+          <a href="Plan Your Trip.dc.html?tour=classic" data-route="GW 101 · ENQUIRY" data-magnetic style="display:flex;align-items:center;justify-content:center;gap:12px;height:58px;border-radius:999px;background:#B7DF62;color:#17352D;font-weight:800;font-size:16px">Enquire Now<span style="position:relative;display:inline-block;width:20px;height:20px;overflow:hidden"><span data-arrow style="position:absolute;inset:0;font-family:'Material Symbols Rounded';font-weight:400;line-height:1;letter-spacing:0;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:20px">arrow_forward</span><span data-plane style="position:absolute;inset:0;font-family:'Material Symbols Rounded';font-weight:400;line-height:1;letter-spacing:0;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:20px;opacity:0;translate:-140% 40%;rotate:45deg">flight</span></span></a>
+          <a href="https://wa.me/94377100170?text=Hi%20Greenway%2C%20I'm%20interested%20in%20the%20Classic%20%26%20Cultural%20Tour" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:10px;height:54px;border-radius:999px;border:1px solid #17352D;color:#17352D;font-weight:700">
+            <span style="font-family:'Material Symbols Rounded';font-weight:400;line-height:1;letter-spacing:0;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:20px">chat</span>WhatsApp Us</a>
+          <span style="display:flex;align-items:center;justify-content:center;gap:8px;font:500 11px/1.4 'JetBrains Mono',monospace;letter-spacing:.08em;color:#4A5E55;text-align:center"><span style="font-family:'Material Symbols Rounded';font-weight:400;line-height:1;letter-spacing:0;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:16px">verified</span>No payment now · Reply within 24h</span>
+        </div>
+      </div>
+    </aside>
+  </sc-if>
+</div>
+
+<section data-screen-label="Tour / Related" style="background:#E9EFD9;padding:clamp(64px,8vw,120px) clamp(20px,4vw,56px)">
+  <div style="max-width:1360px;margin:0 auto;display:flex;flex-direction:column;gap:32px">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px">
+      <h2 data-reveal style="margin:0;font:400 clamp(36px,4vw,60px)/1 'Instrument Serif',serif;letter-spacing:-.02em">Connecting <em style="font-style:italic;color:#1F6F78">flights.</em></h2>
+      <a href="Tours.dc.html" style="display:inline-flex;align-items:center;gap:10px;font-weight:700;padding:10px 0;border-bottom:1.5px solid #17352D">All tours<span style="font-family:'Material Symbols Rounded';font-weight:400;line-height:1;letter-spacing:0;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:20px">arrow_forward</span></a>
+    </div>
+    <div data-stagger="100" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px">
+      <sc-for list="{{ related }}" as="t" hint-placeholder-count="3">
+        <a href="Tours.dc.html" data-cursor="View" style="display:flex;flex-direction:column;border-radius:22px;background:#FDFDF9;overflow:hidden;color:#17352D;box-shadow:0 10px 24px rgba(23,53,45,.07)" style-hover="transform:translateY(-6px);box-shadow:0 26px 40px rgba(23,53,45,.16)">
+          <div style="display:flex;justify-content:space-between;padding:11px 18px;background:#17352D;color:#F7F7F2;font:500 10px/1 'JetBrains Mono',monospace;letter-spacing:.2em"><span>BOARDING PASS</span><span style="color:#B7DF62">{{ t.no }}</span></div>
+          <div style="height:150px;position:relative;background:repeating-linear-gradient(135deg, rgba(23,53,45,.07) 0 1px, transparent 1px 12px), linear-gradient(160deg, {{ t.c1 }}, {{ t.c2 }})"><span style="position:absolute;left:12px;bottom:12px;padding:5px 8px;border-radius:6px;background:rgba(253,253,249,.88);font:500 9.5px/1.2 'JetBrains Mono',monospace;letter-spacing:.12em">PHOTO · {{ t.img }}</span></div>
+          <div style="padding:18px 20px;display:flex;flex-direction:column;gap:10px">
+            <span style="display:flex;align-items:center;gap:10px;font:800 18px/1 Manrope,sans-serif">{{ t.from }}<span style="flex:1;border-top:1.5px dashed rgba(23,53,45,.35)"></span><span style="font-family:'Material Symbols Rounded';font-weight:400;line-height:1;letter-spacing:0;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:18px;rotate:90deg;color:#1F6F78">flight</span><span style="flex:1;border-top:1.5px dashed rgba(23,53,45,.35)"></span>{{ t.to }}</span>
+            <span style="font:400 24px/1.1 'Instrument Serif',serif">{{ t.title }}</span>
+            <span style="font:500 11px/1 'JetBrains Mono',monospace;letter-spacing:.14em;color:#4A5E55">{{ t.meta }}</span>
+          </div>
+        </a>
+      </sc-for>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer style="position:relative;overflow:hidden;background:#12291F;color:#F7F7F2;padding:56px clamp(20px,4vw,56px) {{ footPadB }}">
+  <canvas ref="{{ footMapRef }}" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%"></canvas>
+  <div style="position:relative;max-width:1360px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px">
+    <span style="font:400 clamp(28px,3vw,40px)/1.05 'Instrument Serif',serif">Questions? <em style="font-style:italic;color:#B7DF62">We're one message away.</em></span>
+    <div style="display:flex;flex-wrap:wrap;gap:12px 28px;font-size:15px"><a href="tel:+94377100170" style="color:#F7F7F2;font-weight:700">+94 37 7 100 170</a><a href="mailto:marketing@greenwayworldtours.lk" style="color:rgba(247,247,242,.85)">marketing@greenwayworldtours.lk</a></div>
+    <span style="flex-basis:100%;border-top:1px solid rgba(247,247,242,.12);padding-top:20px;font-size:13px;color:rgba(247,247,242,.72)">© 2026 Greenway World Tours.</span>
+  </div>
+</footer>
+
+<sc-if value="{{ isCompactBar }}" hint-placeholder-val="{{ false }}">
+  <div role="region" aria-label="Book this tour" style="position:fixed;left:10px;right:10px;bottom:10px;z-index:45;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 18px;border-radius:22px;background:rgba(23,53,45,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:#F7F7F2;box-shadow:0 18px 40px rgba(11,26,21,.35)">
+    <span style="flex:1;display:flex;flex-direction:column;gap:4px;min-width:0"><span style="font:500 9.5px/1 'JetBrains Mono',monospace;letter-spacing:.18em;color:#B7DF62">FROM · PER PERSON</span><span style="font:400 24px/1 'Instrument Serif',serif">USD —</span></span>
+    <a href="https://wa.me/94377100170" target="_blank" rel="noopener" aria-label="WhatsApp us" style="width:50px;height:50px;border-radius:50%;border:1px solid rgba(247,247,242,.3);color:#F7F7F2;display:grid;place-items:center"><span style="font-family:'Material Symbols Rounded';font-weight:400;line-height:1;letter-spacing:0;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:22px">chat</span></a>
+    <a href="Plan Your Trip.dc.html?tour=classic" style="display:inline-flex;align-items:center;height:50px;padding:0 22px;border-radius:999px;background:#B7DF62;color:#17352D;font-weight:800">Enquire Now</a>
+  </div>
+</sc-if>
+<sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+  <div data-bob style="position:fixed;right:28px;bottom:28px;z-index:45"><a href="https://wa.me/94377100170" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp" style="width:62px;height:62px;border-radius:50%;background:#B7DF62;color:#17352D;display:grid;place-items:center;box-shadow:0 14px 30px rgba(11,26,21,.3), 0 0 0 6px rgba(183,223,98,.2)"><span style="font-family:'Material Symbols Rounded';font-weight:400;line-height:1;letter-spacing:0;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:28px;font-variation-settings:'FILL' 1">chat</span></a></div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const SHOTS = [
+  { name: 'Sigiriya at sunrise', c1: '#E8B97A', c2: '#3E6B4F' },
+  { name: 'Nine Arch Bridge, blue train', c1: '#8DB39A', c2: '#1F4537' },
+  { name: 'Temple of the Tooth, Kandy', c1: '#E2A55E', c2: '#5A3E2B' },
+  { name: 'Leopard in Yala', c1: '#C29B5E', c2: '#24402F' },
+  { name: 'Galle Fort at dusk', c1: '#E39A62', c2: '#1F6F78' }
+];
+const HL = ['Sigiriya Rock Fortress', 'Cultural Village Tour', 'Kandy & Temple of the Tooth', 'Tea Country & Nuwara Eliya', 'Ella Train Journey', 'Nine Arch Bridge', 'Yala Safari', 'Mirissa Beach', 'Galle Fort', 'Colombo City Tour'];
+const HLC = ['#1F6F78', '#5E7A2E', '#B8690F', '#17352D'];
+const DAYS = [
+  { code: 'BIA → NEG', title: 'Airport pick-up · Negombo', desc: 'Your driver-guide meets you at Bandaranaike International. Unwind by the lagoon in Negombo after your flight.' },
+  { code: 'NEG → SIG', title: 'Elephant Foundation · Village Tour · Sigiriya', desc: 'Meet rescued elephants, share a meal in a farming village, then climb Sigiriya Rock Fortress for golden-hour views.' },
+  { code: 'SIG → KDY', title: 'Dambulla · Spice Garden · Kandy', desc: "Explore Dambulla's painted cave temples, learn the island's spice story, and arrive in Kandy for the Temple of the Tooth." },
+  { code: 'KDY → NUW', title: 'Royal Botanical Garden · Hill Country', desc: "Wander Peradeniya's gardens, then climb into tea country and the cool, misty hills of Nuwara Eliya." },
+  { code: 'NUW → ELLA', title: 'Train Journey · Ella · Nine Arch Bridge', desc: "Ride one of the world's most scenic railways to Ella and watch the blue train cross the Nine Arch Bridge." },
+  { code: 'ELLA → YALA', title: 'Yala Safari · South Coast', desc: 'Track leopards and elephants on a jeep safari in Yala, then drive to the palm-fringed south coast at Mirissa.' },
+  { code: 'GALLE → CMB', title: 'Colombo City Tour · Departure', desc: 'Walk the ramparts of Galle Fort, take a Colombo city tour, then transfer to the airport for your flight home.' }
+];
+const STOPS = [
+  { name: 'Negombo', lon: 79.84, lat: 7.21, day: 1, side: 'l' },
+  { name: 'Elephant Fdn', lon: 80.33, lat: 7.25, day: 2, label: false },
+  { name: 'Sigiriya', lon: 80.76, lat: 7.957, day: 2, side: 'r' },
+  { name: 'Dambulla', lon: 80.65, lat: 7.86, day: 3, side: 'l' },
+  { name: 'Kandy', lon: 80.635, lat: 7.29, day: 3, side: 'l' },
+  { name: 'Nuwara Eliya', lon: 80.78, lat: 6.97, day: 4, side: 'l' },
+  { name: 'Ella', lon: 81.046, lat: 6.866, day: 5, side: 'r' },
+  { name: 'Yala', lon: 81.45, lat: 6.37, day: 6, side: 'r' },
+  { name: 'Mirissa', lon: 80.46, lat: 5.95, day: 6, side: 'r' },
+  { name: 'Galle', lon: 80.22, lat: 6.03, day: 7, side: 'l' },
+  { name: 'Colombo', lon: 79.86, lat: 6.93, day: 7, side: 'l' }
+];
+const HOTELS = {
+  Comfort: [['SIGIRIYA', '2 NIGHTS', 'Comfort hotel TBC', '★★★ · Garden view'], ['KANDY', '1 NIGHT', 'Comfort hotel TBC', '★★★ · Lake area'], ['SOUTH COAST', '2 NIGHTS', 'Comfort hotel TBC', '★★★ · Beachside']],
+  Superior: [['SIGIRIYA', '2 NIGHTS', 'Superior hotel TBC', '★★★★ · Rock view'], ['KANDY', '1 NIGHT', 'Superior hotel TBC', '★★★★ · Hilltop'], ['SOUTH COAST', '2 NIGHTS', 'Superior hotel TBC', '★★★★ · Ocean view']],
+  Luxury: [['SIGIRIYA', '2 NIGHTS', 'Luxury retreat TBC', '★★★★★ · Private villa'], ['KANDY', '1 NIGHT', 'Luxury retreat TBC', '★★★★★ · Estate bungalow'], ['SOUTH COAST', '2 NIGHTS', 'Luxury retreat TBC', '★★★★★ · Beach villa']]
+};
+const FAQS = [
+  ['Can the itinerary be adjusted?', 'Yes. Every Greenway tour is private, so we can add nights, swap hotels or change the pace. Tell us in your enquiry and we will reshape the route.'],
+  ['Do I need a visa for Sri Lanka?', 'Most visitors need an Electronic Travel Authorisation (ETA) before arrival. Our Visa Assistance team can guide you through it.'],
+  ['When is the best time to travel?', 'This route works year-round. December to April is ideal for the south coast; the hill country is lovely almost every month.'],
+  ['Is the Ella train ride guaranteed?', 'Reserved seats sell out quickly. We book as soon as your dates are confirmed and arrange a scenic drive as a backup if needed.'],
+  ['How do I pay?', 'No payment is required to enquire. Once you approve your tailored quote, we share secure payment options. [Placeholder — confirm payment terms.]']
+];
+
+class Component extends DCLogic {
+  rootRef = React.createRef(); mapRef = React.createRef(); footMapRef = React.createRef();
+  state = { w: window.innerWidth, scrolled: false, shot: 0, day: 1, cls: 'Superior', faq: 0, trav: 2, dateFocus: false };
+  componentDidMount() {
+    this._r = () => this.setState({ w: window.innerWidth });
+    this._s = () => { const s = window.scrollY > 40; if (s !== this.state.scrolled) this.setState({ scrolled: s }); };
+    addEventListener('resize', this._r); addEventListener('scroll', this._s, { passive: true });
+    this._auto = setInterval(() => this.setState(s => ({ shot: (s.shot + 1) % SHOTS.length })), 6000);
+    const boot = () => {
+      if (!window.GW) return (this._bt = setTimeout(boot, 40));
+      const root = this.rootRef.current;
+      GW.init(root);
+      GW.wordIn(root);
+      GW.worldMap(this.footMapRef.current);
+      this.map = GW.routeMap(this.mapRef.current, STOPS);
+      this.map.set(this.state.day);
+      this._io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) this.setDay(+e.target.dataset.day); }), { rootMargin: '-45% 0px -50% 0px' });
+      root.querySelectorAll('[data-day]').forEach(el => this._io.observe(el));
+    };
+    boot();
+  }
+  componentWillUnmount() { removeEventListener('resize', this._r); removeEventListener('scroll', this._s); clearInterval(this._auto); clearTimeout(this._bt); this._io && this._io.disconnect(); }
+  setDay = n => { if (n === this.state.day) return; this.setState({ day: n }); this.map && this.map.set(n); };
+
+  renderVals() {
+    const s = this.state, isDesktop = s.w >= 1100, sc = s.scrolled;
+    return {
+      rootRef: this.rootRef, mapRef: this.mapRef, footMapRef: this.footMapRef,
+      isDesktop, isCompact: !isDesktop, isCompactBar: !isDesktop, footPadB: isDesktop ? '28px' : '110px',
+      navPad: sc ? '10px clamp(10px,2vw,24px)' : '18px clamp(12px,3vw,40px)',
+      navBg: sc ? 'rgba(247,247,242,.72)' : 'rgba(247,247,242,0)', navBlur: sc ? 'blur(18px) saturate(1.4)' : 'none',
+      navBorder: sc ? 'rgba(23,53,45,.1)' : 'rgba(247,247,242,.22)', navShadow: sc ? '0 10px 30px rgba(11,26,21,.12)' : 'none', navFg: sc ? '#17352D' : '#F7F7F2',
+      planLabel: s.w < 700 ? 'Plan' : 'Plan Your Trip',
+      navLinks: [['Home', 'Home.dc.html'], ['Tours', 'Tours.dc.html'], ['Destinations', 'Tours.dc.html'], ['Services', '#'], ['About', '#'], ['Contact', '#']].map(([label, href], i) => ({ label, href, current: i === 1 ? 'page' : undefined, op: i === 1 ? 1 : 0.78 })),
+      shots: SHOTS.map((g, i) => ({ ...g, on: i === s.shot, hidden: i !== s.shot, op: i === s.shot ? 1 : 0, tf: i === s.shot ? 'scale(1.06)' : 'scale(1)', bd: i === s.shot ? '#B7DF62' : 'rgba(247,247,242,.35)', lift: i === s.shot ? 'translateY(-8px)' : 'none', pick: () => { clearInterval(this._auto); this.setState({ shot: i }); } })),
+      shotName: SHOTS[s.shot].name.toUpperCase(), shotCount: `${String(s.shot + 1).padStart(2, '0')} / ${String(SHOTS.length).padStart(2, '0')} · GALLERY`,
+      highlights: HL.map((name, i) => ({ name, no: `★ ${String(i + 1).padStart(2, '0')} ★`, c: HLC[i % 4], rot: `${[-8, 5, -3, 9, -6, 4, -10, 7, -2, 6][i]}deg`, radius: i % 3 === 1 ? '16px' : '50%', h: i % 3 === 1 ? '104px' : '128px', delay: (i % 5) * 90 })),
+      days: DAYS.map((d, i) => {
+        const n = i + 1, on = n === s.day, past = n < s.day;
+        return { ...d, n, nn: String(n).padStart(2, '0'), current: on ? 'step' : undefined, pick: () => this.setDay(n), bg: on ? '#FDFDF9' : 'transparent', bd: on ? 'rgba(23,53,45,.14)' : 'transparent', shadow: on ? '0 20px 40px rgba(23,53,45,.1)' : 'none', dotBg: on ? '#F2A541' : past ? '#17352D' : '#E9EFD9', dotFg: on || past ? (on ? '#17352D' : '#F7F7F2') : '#4A5E55', line: past ? '#1F6F78' : 'rgba(23,53,45,.2)' };
+      }),
+      dayTag: `DAY ${String(s.day).padStart(2, '0')} / 07`,
+      incl: ['Private air-conditioned vehicle with English-speaking driver-guide', 'Accommodation for 6 nights in your chosen hotel class', 'Daily breakfast', 'Entrance fees for listed highlights', 'Airport pick-up and drop-off'],
+      excl: ['International flights (we can book these for you)', 'Visa / ETA fees', 'Lunches, dinners and drinks', 'Personal expenses and tips'],
+      classes: ['Comfort', 'Superior', 'Luxury'].map(c => ({ label: c, on: s.cls === c, bg: s.cls === c ? '#17352D' : 'transparent', fg: s.cls === c ? '#F7F7F2' : '#17352D', sh: s.cls === c ? '0 6px 14px rgba(23,53,45,.2)' : 'none', pick: () => this.setState({ cls: c }) })),
+      hotels: HOTELS[s.cls].map(([where, nights, name, stars], i) => ({ where, nights, name, stars, c1: ['#C9D8B4', '#E2B67B', '#8DB3B0'][i], c2: ['#5E7A55', '#8A6A43', '#1F6F78'][i] })),
+      faqs: FAQS.map(([q, a], i) => { const open = s.faq === i; return { q, a, open, toggle: () => this.setState({ faq: open ? null : i }), rows: open ? '1fr' : '0fr', rot: open ? 'rotate(45deg)' : 'none', iconBg: open ? '#17352D' : 'transparent', iconFg: open ? '#F7F7F2' : '#17352D' }; }),
+      travLabel: `${s.trav} adult${s.trav > 1 ? 's' : ''}`, travUp: () => this.setState({ trav: Math.min(20, s.trav + 1) }), travDown: () => this.setState({ trav: Math.max(1, s.trav - 1) }),
+      focusDate: () => this.setState({ dateFocus: true }), blurDate: () => this.setState({ dateFocus: false }), dateLine: s.dateFocus ? 'scaleX(1)' : 'scaleX(0)',
+      related: [
+        { no: 'GW 204', from: 'KDY', to: 'GALLE', title: 'Sri Lanka Scenic Escapes: Hills & South Coast', meta: '07 DAYS · ROMANTIC ESCAPE', img: 'Tea estates in mist', c1: '#C9D8B4', c2: '#7FA08A' },
+        { no: 'GW 308', from: 'CHW', to: 'KLN', title: 'Sri Ramayana Tour', meta: '08 DAYS · SPIRITUAL & CULTURAL', img: 'Seetha Amman Temple', c1: '#F0C17A', c2: '#B8835A' },
+        { no: 'GW 514', from: 'JAF', to: 'CMB', title: 'Sri Lanka Discovered: North to South', meta: '14 DAYS · DISCOVERY JOURNEY', img: 'Nallur Kovil, Jaffna', c1: '#E7B77D', c2: '#6E9A9A' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
