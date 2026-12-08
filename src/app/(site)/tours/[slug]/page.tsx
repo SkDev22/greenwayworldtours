@@ -81,11 +81,11 @@ export default async function TourPage({ params }: PageProps<"/tours/[slug]">) {
                 </ol>
               </nav>
               <div className="flex items-center gap-3.5 font-mono text-[13px] font-semibold leading-none tracking-[.18em]">
-                <span className="text-lime">{tour.code}</span>
+                <span className="whitespace-nowrap text-lime">{tour.code}</span>
                 <span>{tour.from.code}</span>
-                <span aria-hidden="true" className="flex-[0_0_60px] border-t-[1.5px] border-dashed border-ivory/60" />
+                <span aria-hidden="true" className="min-w-3 flex-[0_1_60px] border-t-[1.5px] border-dashed border-ivory/60" />
                 <Icon name="flight" className="rotate-90 text-lg" />
-                <span aria-hidden="true" className="flex-[0_0_60px] border-t-[1.5px] border-dashed border-ivory/60" />
+                <span aria-hidden="true" className="min-w-3 flex-[0_1_60px] border-t-[1.5px] border-dashed border-ivory/60" />
                 <span>{tour.to.code}</span>
               </div>
               <h1 data-wordin className="m-0 font-serif text-[clamp(56px,8vw,128px)] font-normal leading-[.92] tracking-[-.025em]">
@@ -298,7 +298,9 @@ export default async function TourPage({ params }: PageProps<"/tours/[slug]">) {
         className="fixed inset-x-2.5 bottom-2.5 z-45 flex items-center gap-2.5 rounded-[22px] bg-forest/92 py-2.5 pl-[18px] pr-2.5 text-ivory shadow-[0_18px_40px_rgba(11,26,21,.35)] backdrop-blur-[16px] min-[1100px]:hidden"
       >
         <span className="flex min-w-0 flex-1 flex-col gap-1">
-          <span className="font-mono text-[9.5px] font-medium leading-none tracking-[.18em] text-lime">FROM · PER PERSON</span>
+          <span className="whitespace-nowrap font-mono text-[9.5px] font-medium leading-none tracking-[.18em] text-lime">
+            <span className="max-[379px]:hidden">FROM · </span>PER PERSON
+          </span>
           <span className="font-serif text-2xl leading-none">{fare.replace("From ", "")}</span>
         </span>
         <a

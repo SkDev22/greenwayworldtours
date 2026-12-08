@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { reducedMotion } from "@/lib/motion/core";
 import type { Experience } from "@/content/types";
 import { pad2 } from "@/lib/site";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -11,10 +12,35 @@ import { Icon } from "@/components/ui/Icon";
 /** Mosaic positions (grid-area) for up to six experiences. */
 const AREAS = ["1 / 1 / 3 / 3", "1 / 3 / 2 / 4", "2 / 3 / 3 / 4", "3 / 1 / 4 / 2", "3 / 2 / 4 / 3", "3 / 3 / 4 / 4"];
 
-/** "Travel differently": hovering a list item highlights its photo in the mosaic. */
+/**
+ * "Travel differently": hovering a list item highlights its photo in the mosaic.
+ * Touch screens have no hover (and the mosaic sits below the list), so there the
+ * highlight cycles on its own while the mosaic is on screen — until the visitor
+ * taps an item.
+ */
 export function Experiences({ experiences }: { experiences: Experience[] }) {
   const [active, setActive] = useState(0);
   const items = experiences.slice(0, 6);
+  const mosaicRef = useRef<HTMLDivElement>(null);
+  const [touched, setTouched] = useState(false);
+
+  useEffect(() => {
+    const el = mosaicRef.current;
+    if (!el || touched || items.length < 2 || reducedMotion() || matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    let timer = 0;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        clearInterval(timer);
+        if (e.isIntersecting) timer = window.setInterval(() => setActive((a) => (a + 1) % items.length), 2600);
+      },
+      { threshold: 0.5 },
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      clearInterval(timer);
+    };
+  }, [touched, items.length]);
 
   return (
     <section data-fp aria-labelledby="exp-title" className="relative bg-sage px-[clamp(20px,4vw,56px)] py-[clamp(80px,9vw,140px)]">
@@ -33,7 +59,10 @@ export function Experiences({ experiences }: { experiences: Experience[] }) {
                     type="button"
                     onMouseEnter={() => setActive(i)}
                     onFocus={() => setActive(i)}
-                    onClick={() => setActive(i)}
+                    onClick={() => {
+                      setTouched(true);
+                      setActive(i);
+                    }}
                     aria-pressed={on}
                     className="flex w-full items-center gap-[18px] border-0 border-b border-forest/18 bg-transparent px-1 py-[18px] text-left text-forest"
                   >
@@ -52,7 +81,7 @@ export function Experiences({ experiences }: { experiences: Experience[] }) {
             })}
           </ul>
         </div>
-        <div aria-hidden="true" className="grid min-w-0 flex-[1.2_1_440px] auto-rows-[clamp(110px,11vw,170px)] grid-cols-3 gap-3">
+        <div ref={mosaicRef} aria-hidden="true" className="grid min-w-0 flex-[1.2_1_440px] auto-rows-[clamp(110px,11vw,170px)] grid-cols-3 gap-3">
           {items.map((e, i) => {
             const on = active === i;
             return (

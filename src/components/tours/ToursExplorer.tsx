@@ -40,12 +40,14 @@ export function ToursExplorer({ tours, initialCategory = "All", initialRegion = 
   };
 
   const select = <T extends string>(label: string, value: T, options: readonly T[], onChange: (v: T) => void) => (
-    <label className="flex h-10 shrink-0 items-center gap-2 rounded-full border border-forest/18 bg-paper pl-3.5 pr-1.5">
-      <span className="font-mono text-[9.5px] font-medium leading-none tracking-[.18em] text-muted">{label}</span>
+    // Phones: stacked tile (small label over the value); the select fills the whole
+    // tile so any tap on it opens the picker. Tablet+: inline pill.
+    <label className="relative block h-12 min-w-0 overflow-hidden rounded-2xl border border-forest/18 bg-paper min-[768px]:flex min-[768px]:h-10 min-[768px]:shrink-0 min-[768px]:items-center min-[768px]:gap-2 min-[768px]:rounded-full min-[768px]:pl-3.5 min-[768px]:pr-1.5">
+      <span className="pointer-events-none absolute left-3 top-2 font-mono text-[9.5px] font-medium leading-none tracking-[.18em] text-muted min-[768px]:static">{label}</span>
       <select
         value={value}
         onChange={(e) => onChange(e.target.value as T)}
-        className="h-full cursor-pointer border-0 bg-transparent pr-1 text-[13px] font-bold text-forest outline-none"
+        className="h-full w-full min-w-0 cursor-pointer truncate border-0 bg-transparent pb-1 pl-2 pr-2 pt-[18px] text-[13px] font-bold leading-tight text-forest outline-none min-[768px]:w-auto min-[768px]:p-0 min-[768px]:pr-1"
       >
         {options.map((o) => (
           <option key={o} value={o}>
@@ -60,14 +62,14 @@ export function ToursExplorer({ tours, initialCategory = "All", initialRegion = 
     <>
       <section aria-label="Filters" className="relative z-20 -mt-[34px] px-[clamp(12px,3vw,40px)] min-[768px]:sticky min-[768px]:top-[84px]">
         <div className="mx-auto flex max-w-[1360px] flex-col items-stretch gap-2 rounded-3xl min-[768px]:flex-row min-[768px]:flex-wrap min-[768px]:items-center min-[768px]:gap-2.5 border border-forest/10 bg-paper/88 p-2.5 shadow-[0_16px_40px_rgba(23,53,45,.12)] backdrop-blur-[18px]">
-          <div role="toolbar" aria-label="Category" className="no-scrollbar -mx-2.5 flex gap-1.5 overflow-x-auto px-2.5 min-[768px]:mx-0 min-[768px]:flex-[1_1_420px] min-[768px]:flex-wrap min-[768px]:overflow-visible min-[768px]:px-0">
+          <div role="toolbar" aria-label="Category" className="no-scrollbar -mx-2.5 flex gap-1.5 overflow-x-auto px-2.5 max-[767px]:[mask-image:linear-gradient(90deg,#000_82%,transparent)] min-[768px]:mx-0 min-[768px]:flex-[1_1_420px] min-[768px]:flex-wrap min-[768px]:overflow-visible min-[768px]:px-0">
             {(["All", ...TOUR_CATEGORIES] as CategoryFilter[]).map((c) => (
               <button key={c} type="button" onClick={() => setCat(c)} aria-pressed={cat === c} className={`${chipClass(cat === c)} shrink-0 whitespace-nowrap px-4`}>
                 {c}
               </button>
             ))}
           </div>
-          <div className="no-scrollbar -mx-2.5 flex gap-1.5 overflow-x-auto px-2.5 min-[768px]:mx-0 min-[768px]:flex-wrap min-[768px]:overflow-visible min-[768px]:px-0">
+          <div className="grid grid-cols-2 gap-1.5 min-[480px]:grid-cols-3 min-[768px]:flex min-[768px]:flex-wrap [&>*:last-child]:col-span-2 min-[480px]:[&>*:last-child]:col-span-1">
             {select("LENGTH", len, LENGTHS, setLen)}
             {select("REGION", region, ["All regions", ...REGIONS] as RegionFilter[], setRegion)}
             {select("SORT", sort, SORTS, setSort)}
@@ -142,7 +144,30 @@ export function ToursExplorer({ tours, initialCategory = "All", initialRegion = 
 
           {list.length > 0 && view === "board" && (
             <div className="overflow-x-auto rounded-3xl bg-night p-[clamp(14px,2vw,28px)] text-ivory">
-              <table className="w-full min-w-[720px] border-collapse text-left">
+              {/* Phones: stacked departure rows (a 6-column table can't fit). */}
+              <ul className="m-0 list-none p-0 min-[768px]:hidden">
+                {list.map((t) => (
+                  <li key={t.slug} className="border-b border-ivory/10 last:border-b-0">
+                    <Link href={`/tours/${t.slug}`} className="flex flex-col gap-2 px-1 py-4 text-ivory active:bg-lime/8">
+                      <span className="flex items-center justify-between gap-3 font-mono text-xs tracking-[.08em]">
+                        <span className="whitespace-nowrap">
+                          <span className="text-lime">{t.code}</span>
+                          <span className="text-ivory/70">
+                            {" "}
+                            · {t.from.code} → {t.to.code}
+                          </span>
+                        </span>
+                        <span className="shrink-0 rounded-[5px] bg-lime px-2 py-1 text-[10px] max-[379px]:hidden font-bold tracking-[.14em] text-night">BOARDING</span>
+                      </span>
+                      <span className="font-serif text-[22px] leading-[1.15]">{t.title}</span>
+                      <span className="font-mono text-[11px] tracking-[.1em] text-ivory/60">
+                        {flightTime(t.days, t.nights)} · {t.className}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <table className="w-full min-w-[720px] border-collapse text-left max-[767px]:hidden">
                 <thead>
                   <tr className="font-mono text-[10px] font-medium tracking-[.2em] text-ivory/60">
                     {["FLIGHT", "TOUR", "ROUTE", "TIME", "CLASS", "GATE"].map((h) => (

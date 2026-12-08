@@ -35,8 +35,10 @@ export function BoardingPassCard({
     >
       <div className="flex min-w-0 flex-auto flex-col overflow-hidden rounded-[22px] bg-paper">
         <div className="flex items-center justify-between gap-3 bg-forest px-5 py-3 font-mono text-[10px] font-medium leading-none tracking-[.2em] text-ivory">
-          <span>GREENWAY · BOARDING PASS</span>
-          <span className="text-lime">{tour.code}</span>
+          <span className="whitespace-nowrap">
+            <span className="max-[379px]:hidden">GREENWAY · </span>BOARDING PASS
+          </span>
+          <span className="whitespace-nowrap text-lime">{tour.code}</span>
         </div>
         <div className={`relative overflow-hidden ${list ? "h-[200px]" : "h-[210px]"}`}>
           <Photo

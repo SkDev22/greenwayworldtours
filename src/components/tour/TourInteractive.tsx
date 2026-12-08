@@ -30,7 +30,7 @@ export function HeroGallery({ shots }: { shots: ImageRef[] }) {
           className="absolute inset-0 transition-[opacity,transform] duration-[1000ms,6000ms] ease-out-expo"
           style={{ opacity: i === shot ? 1 : 0, transform: i === shot ? "scale(1.06)" : "scale(1)" }}
         >
-          <Photo image={g} tone="light" showTag={false} priority={i === 0} sizes="100vw" />
+          <Photo image={g} tone="light" showTag={false} priority={i === 0} sizes="(orientation: portrait) 134vh, 100vw" />
         </div>
       ))}
       <div

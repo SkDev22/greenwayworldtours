@@ -4,11 +4,14 @@ import { useEffect, useRef, useState } from "react";
 import type { ItineraryStep } from "@/content/types";
 import type { RouteMapGeometry } from "@/lib/geo/route-map";
 import { dayRange, pad2 } from "@/lib/site";
+import { onScroll } from "@/lib/motion/core";
+import { useMedia } from "@/lib/motion/useMedia";
 import { RouteMap } from "./RouteMap";
 
 /**
  * Day-by-day timeline synced with the route map: scrolling a day into the
- * middle of the screen (or clicking it) flies the plane to that stop.
+ * middle of the screen (or clicking it) flies the plane to that stop. The map
+ * stays pinned on every screen size (compact at the top on phones).
  */
 export function Itinerary({
   steps,
@@ -26,21 +29,27 @@ export function Itinerary({
   const [step, setStep] = useState(1);
   const listRef = useRef<HTMLOListElement>(null);
 
+  // Phones: the map sticks at the top of the screen, so the "reading line" that
+  // picks the active day sits lower — just below the map.
+  const stacked = useMedia("(max-width: 720px)");
+
   useEffect(() => {
     const items = Array.from(listRef.current?.querySelectorAll<HTMLElement>("[data-step]") ?? []);
-    const io = new IntersectionObserver(
-      (es) => es.forEach((e) => e.isIntersecting && setStep(Number((e.target as HTMLElement).dataset.step))),
-      { rootMargin: "-45% 0px -50% 0px" },
-    );
-    items.forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, []);
+    // Active day = the last one whose top has crossed the reading line (robust to fast flings).
+    let last = 0;
+    return onScroll(() => {
+      const line = window.innerHeight * (stacked ? 0.66 : 0.5);
+      let n = 1;
+      items.forEach((el) => el.getBoundingClientRect().top <= line && (n = Number(el.dataset.step)));
+      if (n !== last) setStep((last = n));
+    });
+  }, [stacked]);
 
   const active = steps[step - 1];
 
   return (
     <div className="flex flex-wrap items-start gap-8">
-      <div className="relative top-24 box-border flex-[1_1_280px] overflow-hidden rounded-[28px] bg-mist p-3 max-[720px]:top-0 min-[721px]:sticky">
+      <div className="sticky top-[84px] z-[3] box-border flex-[1_1_280px] overflow-hidden rounded-[28px] bg-mist p-3 max-[720px]:shadow-[0_18px_30px_-12px_rgba(23,53,45,.35)] min-[721px]:top-24 max-[720px]:[&_svg]:mx-auto max-[720px]:[&_svg]:h-[clamp(220px,36svh,380px)] max-[720px]:[&_svg]:w-auto">
         <div className="flex flex-wrap justify-between gap-x-3 gap-y-1.5 px-2.5 pt-2 font-mono text-[10px] font-medium leading-none tracking-[.18em] text-teal [&>span]:whitespace-nowrap">
           <span>SRI LANKA · ROUTE {code}</span>
           <span aria-live="polite">

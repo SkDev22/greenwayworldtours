@@ -42,7 +42,8 @@ type Step =
 /**
  * "Where will you fly?" — the globe section below the hero.
  * Desktop: the section pins and each scroll step flies the camera to the next
- * stop. Phones / reduced motion: a normal section with tappable tabs.
+ * stop. Phones/tablets: the globe sticks at the top while stop cards scroll
+ * beneath it. Reduced motion / very short screens: a normal tabbed section.
  */
 export function GlobeJourney({ destinations, tours }: { destinations: Destination[]; tours: JourneyTour[] }) {
   const steps = useMemo<Step[]>(() => {
@@ -72,9 +73,38 @@ export function GlobeJourney({ destinations, tours }: { destinations: Destinatio
   const [step, setStep] = useState(0);
   // Pin + scroll-driven stepping on large screens without reduced motion.
   const pinned = useMedia("(min-width: 1024px) and (prefers-reduced-motion: no-preference)");
+  // Phones / tablets (tall enough): the globe sticks at the top and the stop
+  // cards scroll beneath it — each card that reaches the reading line flies
+  // the camera to its stop.
+  const scrollyMq = useMedia("(max-width: 1023.98px) and (min-height: 560px) and (prefers-reduced-motion: no-preference)");
+  const scrolly = scrollyMq && !pinned;
   const outerRef = useRef<HTMLElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
+  const stickyRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+  const tabsRef = useRef<HTMLDivElement>(null);
   const n = steps.length;
+
+  useEffect(() => {
+    if (!scrolly) return;
+    const cards = Array.from(listRef.current?.children ?? []) as HTMLElement[];
+    // Active stop = the last card whose top has crossed a reading line ~65% down
+    // the screen (just below the sticky globe). Robust to fast flings.
+    return onScroll(() => {
+      const line = window.innerHeight * 0.65;
+      let i = 0;
+      cards.forEach((c, k) => c.getBoundingClientRect().top <= line && (i = k));
+      setStep(i);
+    });
+  }, [scrolly, n]);
+
+  // Keep the active tab in view inside the horizontally scrolling tab strip.
+  useEffect(() => {
+    const strip = tabsRef.current;
+    const btn = strip?.children[step] as HTMLElement | undefined;
+    if (!strip || !btn || strip.scrollWidth <= strip.clientWidth) return;
+    strip.scrollTo({ left: btn.offsetLeft - (strip.clientWidth - btn.offsetWidth) / 2, behavior: reducedMotion() ? "auto" : "smooth" });
+  }, [step]);
 
   useEffect(() => {
     if (!pinned) return;
@@ -94,6 +124,16 @@ export function GlobeJourney({ destinations, tours }: { destinations: Destinatio
 
   const go = useCallback(
     (i: number) => {
+      if (scrolly) {
+        // Bring that stop's card up to just below the (stuck) globe.
+        const card = listRef.current?.children[i] as HTMLElement | undefined;
+        const sticky = stickyRef.current;
+        if (!card || !sticky) return;
+        setStep(i);
+        const stuckBottom = parseFloat(getComputedStyle(sticky).top) + sticky.offsetHeight;
+        window.scrollTo({ top: card.getBoundingClientRect().top + window.scrollY - stuckBottom - 12, behavior: "smooth" });
+        return;
+      }
       if (!pinned) {
         setStep(i);
         return;
@@ -104,7 +144,7 @@ export function GlobeJourney({ destinations, tours }: { destinations: Destinatio
       const band = (outer.offsetHeight - window.innerHeight) / n;
       window.scrollTo({ top: top + band * (i + 0.5), behavior: "smooth" });
     },
-    [pinned, n],
+    [pinned, scrolly, n],
   );
 
   const onSelectRoute = useCallback(
@@ -120,13 +160,19 @@ export function GlobeJourney({ destinations, tours }: { destinations: Destinatio
   const island = useMemo(() => tours.map((t) => t.stops), [tours]);
 
   const tabs = (
-    <div role="tablist" aria-label="Destinations" className="no-scrollbar -mx-[clamp(20px,4vw,56px)] flex gap-1.5 overflow-x-auto px-[clamp(20px,4vw,56px)] min-[1024px]:mx-0 min-[1024px]:flex-wrap min-[1024px]:px-0">
+    <div
+      ref={tabsRef}
+      role={scrolly ? "group" : "tablist"}
+      aria-label="Destinations"
+      className="no-scrollbar relative -mx-[clamp(20px,4vw,56px)] flex w-[calc(100%+2*clamp(20px,4vw,56px))] gap-1.5 overflow-x-auto px-[clamp(20px,4vw,56px)] min-[1024px]:mx-0 min-[1024px]:w-auto min-[1024px]:flex-wrap min-[1024px]:px-0"
+    >
       {steps.map((s, i) => (
         <button
           key={s.tab}
           type="button"
-          role="tab"
-          aria-selected={i === step}
+          role={scrolly ? undefined : "tab"}
+          aria-selected={scrolly ? undefined : i === step}
+          aria-current={scrolly && i === step ? "step" : undefined}
           onClick={() => go(i)}
           className={`flex h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-full border px-4 text-sm font-semibold transition-colors ${
             i === step ? "border-lime bg-lime text-forest" : "border-ivory/20 text-ivory/80 hover:border-ivory/50"
@@ -139,8 +185,8 @@ export function GlobeJourney({ destinations, tours }: { destinations: Destinatio
     </div>
   );
 
-  const card = (
-    <div ref={cardRef} role="tabpanel" aria-live="polite" className="flex flex-col gap-5">
+  const renderCard = (cur: Step, step: number) => (
+    <>
       {cur.kind === "lanka" && (
         <>
           <span className="font-mono text-[11px] font-medium tracking-[.22em] text-lime">STOP 01 · HOME BASE · CMB</span>
@@ -230,6 +276,12 @@ export function GlobeJourney({ destinations, tours }: { destinations: Destinatio
           </div>
         </>
       )}
+    </>
+  );
+
+  const card = (
+    <div ref={cardRef} role="tabpanel" aria-live="polite" className="flex flex-col gap-5">
+      {renderCard(cur, step)}
     </div>
   );
 
@@ -285,6 +337,30 @@ export function GlobeJourney({ destinations, tours }: { destinations: Destinatio
               {header}
               {card}
             </div>
+          </div>
+        </div>
+      ) : scrolly ? (
+        <div className="relative px-[clamp(20px,4vw,56px)] pb-[clamp(56px,8vw,96px)] pt-[clamp(64px,9vw,110px)]">
+          {/* Above the sticky block so its top cover never paints over the heading. */}
+          <div className="relative z-[4]">{header}</div>
+          {/* Sticky globe + tab strip; the cards below scroll underneath. */}
+          <div ref={stickyRef} className="sticky top-[84px] z-[3] -mx-[clamp(20px,4vw,56px)] mt-6 flex flex-col items-center gap-3 bg-night px-[clamp(20px,4vw,56px)] pb-3 before:absolute before:inset-x-0 before:bottom-full before:h-[84px] before:bg-night">
+            <div className="relative aspect-square h-[clamp(220px,40svh,440px)] max-w-full">{globe}</div>
+            {tabs}
+            <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-full h-12 bg-[linear-gradient(#0B1A15,rgba(11,26,21,0))]" />
+          </div>
+          <div ref={listRef} className="relative flex flex-col gap-[22svh] pb-[8svh] pt-10">
+            {steps.map((s, i) => (
+              <article
+                key={s.tab}
+                data-step={i}
+                aria-current={i === step ? "step" : undefined}
+                className="flex flex-col gap-5 transition-opacity duration-500"
+                style={{ opacity: i === step ? 1 : 0.32 }}
+              >
+                {renderCard(s, i)}
+              </article>
+            ))}
           </div>
         </div>
       ) : (
