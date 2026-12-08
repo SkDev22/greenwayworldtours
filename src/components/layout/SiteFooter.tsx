@@ -22,7 +22,7 @@ export function SiteFooter({ site, services }: { site: SiteSettings; services: S
       links: [
         { label: "About us", href: "/#about" },
         { label: "The Greenway name", href: "/#about" },
-        { label: "Contact", href: "/#contact" },
+        { label: "Contact", href: "/contact" },
         { label: "Privacy", href: "/privacy" },
       ],
     },

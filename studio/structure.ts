@@ -1,6 +1,6 @@
 import type { StructureResolver } from "sanity/structure";
 
-/** Sidebar: Settings, content, then the two read-only inboxes. */
+/** Sidebar: Settings, content, then the read-only inboxes. */
 export const structure: StructureResolver = (S) =>
   S.list()
     .title("Greenway World Tours")
@@ -18,5 +18,8 @@ export const structure: StructureResolver = (S) =>
       S.listItem()
         .title("Enquiries")
         .child(S.documentTypeList("enquiry").title("Enquiries").defaultOrdering([{ field: "receivedAt", direction: "desc" }])),
+      S.listItem()
+        .title("Contact messages")
+        .child(S.documentTypeList("contactMessage").title("Contact messages").defaultOrdering([{ field: "receivedAt", direction: "desc" }])),
       S.documentTypeListItem("subscriber").title("Newsletter subscribers"),
     ]);

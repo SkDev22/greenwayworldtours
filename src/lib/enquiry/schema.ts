@@ -10,6 +10,11 @@ export const DESTINATIONS = ["Sri Lanka", "Maldives", "India", "Other"] as const
 export const STYLES = ["Culture", "Nature & Wildlife", "Beach", "Spiritual", "Romantic", "Adventure"] as const;
 export const HOTELS = ["Comfort", "Superior", "Luxury", "Boutique"] as const;
 export const DIAL_CODES = ["+94", "+44", "+91", "+49", "+61", "+1", "+971", "+81", "+33", "+86", "+7", "+31"] as const;
+/** Short labels for the dial-code pickers. */
+export const DIAL_LABEL: Record<(typeof DIAL_CODES)[number], string> = {
+  "+94": "LK +94", "+44": "UK +44", "+91": "IN +91", "+49": "DE +49", "+61": "AU +61", "+1": "US +1",
+  "+971": "AE +971", "+81": "JP +81", "+33": "FR +33", "+86": "CN +86", "+7": "RU +7", "+31": "NL +31",
+};
 export const COUNTRIES = [
   "Sri Lanka",
   "United Kingdom",

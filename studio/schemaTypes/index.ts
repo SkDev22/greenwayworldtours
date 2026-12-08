@@ -271,6 +271,22 @@ export const enquiry = defineType({
   preview: { select: { title: "name", subtitle: "reference", status: "status" } },
 });
 
+/** Created by the website's /api/contact. Read-only except the status. */
+export const contactMessage = defineType({
+  name: "contactMessage",
+  title: "Contact message",
+  type: "document",
+  readOnly: ({ currentUser }) => !currentUser?.roles.some((r) => r.name === "administrator"),
+  fields: [
+    defineField({ name: "status", type: "string", options: { list: ["new", "replied", "closed"] }, readOnly: false }),
+    defineField({ name: "reference", type: "string" }),
+    defineField({ name: "receivedAt", type: "datetime" }),
+    ...["topic", "name", "email", "cc", "phone", "replyVia", "ipHash"].map((n) => defineField({ name: n, type: "string" })),
+    defineField({ name: "message", type: "text" }),
+  ],
+  preview: { select: { title: "name", subtitle: "topic" } },
+});
+
 export const subscriber = defineType({
   name: "subscriber",
   type: "document",
@@ -278,4 +294,4 @@ export const subscriber = defineType({
   fields: [defineField({ name: "email", type: "string" }), defineField({ name: "subscribedAt", type: "datetime" })],
 });
 
-export const schemaTypes = [photo, airport, tour, destination, service, experience, testimonial, galleryItem, stat, siteSettings, enquiry, subscriber];
+export const schemaTypes = [photo, airport, tour, destination, service, experience, testimonial, galleryItem, stat, siteSettings, enquiry, contactMessage, subscriber];

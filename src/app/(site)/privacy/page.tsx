@@ -27,6 +27,9 @@ export default async function PrivacyPage() {
           preferences, budget and any message you write.
         </li>
         <li>
+          <strong>Contact form:</strong> your name, email, optional phone/WhatsApp number, the topic you choose and your message.
+        </li>
+        <li>
           <strong>Newsletter:</strong> your email address.
         </li>
         <li>

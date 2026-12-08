@@ -7,6 +7,7 @@ import {
   COUNTRIES,
   DESTINATIONS,
   DIAL_CODES,
+  DIAL_LABEL,
   HOTELS,
   STYLES,
   enquirySchema,
@@ -41,10 +42,6 @@ const HOTEL_SUB: Record<(typeof HOTELS)[number], string> = {
   Superior: "4★ · Most popular",
   Luxury: "5★ · Indulgent",
   Boutique: "Small & characterful",
-};
-const DIAL_LABEL: Record<(typeof DIAL_CODES)[number], string> = {
-  "+94": "LK +94", "+44": "UK +44", "+91": "IN +91", "+49": "DE +49", "+61": "AU +61", "+1": "US +1",
-  "+971": "AE +971", "+81": "JP +81", "+33": "FR +33", "+86": "CN +86", "+7": "RU +7", "+31": "NL +31",
 };
 const COUNTRY_CODE: Record<string, string> = {
   "Sri Lanka": "CMB", "United Kingdom": "LON", India: "DEL", Germany: "FRA", Australia: "SYD", "United States": "NYC",

@@ -6,7 +6,7 @@ export const NAV_LINKS = [
   { label: "Destinations", href: "/#destinations" },
   { label: "Services", href: "/#services" },
   { label: "About", href: "/#about" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Contact", href: "/contact" },
 ] as const;
 
 /** Build a WhatsApp click-to-chat link with an optional pre-filled message. */
