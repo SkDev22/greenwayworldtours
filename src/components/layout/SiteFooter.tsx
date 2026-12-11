@@ -20,8 +20,8 @@ export function SiteFooter({ site, services }: { site: SiteSettings; services: S
     {
       title: "COMPANY",
       links: [
-        { label: "About us", href: "/#about" },
-        { label: "The Greenway name", href: "/#about" },
+        { label: "About us", href: "/about" },
+        { label: "Greenway Group", href: "/group" },
         { label: "Contact", href: "/contact" },
         { label: "Privacy", href: "/privacy" },
       ],

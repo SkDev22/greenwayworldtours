@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ImageRef } from "@/content/types";
 import { getHomeContent, getSiteSettings, getTours } from "@/lib/content";
 import { defaultOgImage, organizationLd } from "@/lib/seo";
 import { MotionScope } from "@/components/motion/MotionScope";
@@ -20,6 +21,18 @@ import { Stories } from "@/components/home/Stories";
 import { Gallery } from "@/components/home/Gallery";
 import { FinalCta } from "@/components/home/FinalCta";
 
+/**
+ * The view through the hero window: five window-seat shots, cross-fading.
+ * Files: public/images/hero/1.jpg … 5.jpg (see public/images/README.md).
+ */
+const heroShots: ImageRef[] = [
+  { slot: "hero/1", label: "Sigiriya from the air", alt: "Sigiriya Lion Rock seen from the air", c1: "#E8B97A", c2: "#3E6B4F" },
+  { slot: "hero/2", label: "South coast from above", alt: "Aerial view of Sri Lanka's south coast", c1: "#E39A62", c2: "#1F6F78" },
+  { slot: "hero/3", label: "Tea estates in mist", alt: "Tea estates in the mist, hill country", c1: "#8DB39A", c2: "#1F4537" },
+  { slot: "hero/4", label: "Nine Arch Bridge", alt: "Blue train crossing the Nine Arch Bridge, Ella", c1: "#7FA08A", c2: "#24402F" },
+  { slot: "hero/5", label: "Stilt fishermen", alt: "Stilt fishermen at sunset on the south coast", c1: "#C29B5E", c2: "#24402F" },
+];
+
 export const metadata: Metadata = {
   title: { absolute: "Greenway World Tours — Travel beyond the ordinary" },
   alternates: { canonical: "/" },
@@ -28,15 +41,6 @@ export const metadata: Metadata = {
 
 export default async function HomePage() {
   const [site, tours, home] = await Promise.all([getSiteSettings(), getTours(), getHomeContent()]);
-  // The view through the hero window: one signature photo per tour, then the coast.
-  const heroShots = [
-    // Window-seat views: aerials first.
-    tours[0]?.gallery[0], // Sigiriya from the air
-    tours[0]?.gallery[4], // South coast from above
-    tours[1]?.gallery[0], // Tea estates in mist
-    tours[0]?.gallery[1], // Nine Arch Bridge
-    tours[0]?.gallery[3], // Stilt fishermen
-  ].filter((g): g is NonNullable<typeof g> => Boolean(g));
 
   return (
     <MotionScope className="relative overflow-x-clip bg-ivory">

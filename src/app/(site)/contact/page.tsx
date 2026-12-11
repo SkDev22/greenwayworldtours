@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getSiteSettings } from "@/lib/content";
 import { TOPICS, type ContactMessage } from "@/lib/contact/schema";
 import { breadcrumbLd, organizationLd } from "@/lib/seo";
+import { OFFICE_HOURS, directionsHref } from "@/lib/office";
 import { whatsappHref } from "@/lib/site";
 import { MotionScope } from "@/components/motion/MotionScope";
 import { Words } from "@/components/motion/Words";
@@ -20,13 +21,6 @@ export const metadata: Metadata = {
     "Talk to Greenway World Tours — call, WhatsApp, email or send us a message. Tours across Sri Lanka, flights, hotels and visa help. We reply within 24 hours.",
   alternates: { canonical: "/contact" },
 };
-
-// [Placeholder] Confirm the real opening hours (Sri Lanka time, UTC+5:30).
-const HOURS: [string, string][] = [
-  ["Mon – Fri", "[09:00 – 18:00]"],
-  ["Saturday", "[09:00 – 14:00]"],
-  ["Sun & public holidays", "[WhatsApp only]"],
-];
 
 const FAQS = [
   {
@@ -52,8 +46,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
   // URL parameters are untrusted: accept only a known topic.
   const topic = typeof sp.topic === "string" && (TOPICS as readonly string[]).includes(sp.topic) ? (sp.topic as ContactMessage["topic"]) : undefined;
   const wa = whatsappHref(site.whatsappNumber, "Hi Greenway, I have a question");
-  const addressKnown = !site.address.some((l) => l.startsWith("["));
-  const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addressKnown ? [site.name, ...site.address].join(", ") : `${site.name} Sri Lanka`)}`;
+  const directions = directionsHref(site);
   const socials = site.socials.filter((s) => s.href);
 
   const channels = [
@@ -150,7 +143,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
                 </address>
                 <dl className="m-0 flex flex-col gap-2.5 border-t border-ivory/12 pt-4">
                   <dt className="font-mono text-[10px] font-medium leading-none tracking-[.2em] text-ivory/60">OPENING HOURS · SRI LANKA TIME</dt>
-                  {HOURS.map(([d, h]) => (
+                  {OFFICE_HOURS.map(([d, h]) => (
                     <dd key={d} className="m-0 flex justify-between gap-4 text-[15px]">
                       <span className="text-ivory/75">{d}</span>
                       <span className="text-right font-mono text-[13px] font-semibold">{h}</span>
