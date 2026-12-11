@@ -6,15 +6,15 @@ import { reducedMotion } from "@/lib/motion/core";
 import { pad2 } from "@/lib/site";
 
 /**
- * Illustrated Sri Lanka map. The route draws itself and a plane flies to the
+ * Illustrated Sri Lanka map. The route draws itself and a van drives to the
  * active itinerary step; pins drop in as they're reached.
  */
 export function RouteMap({ geo, step, label }: { geo: RouteMapGeometry; step: number; label: string }) {
   const routeRef = useRef<SVGPathElement>(null);
   const progRef = useRef<SVGPathElement>(null);
-  const planeRef = useRef<SVGTextElement>(null);
+  const vanRef = useRef<SVGGElement>(null);
   const pinsRef = useRef<SVGGElement>(null);
-  const state = useRef({ total: 0, lens: [] as number[], cur: 0, raf: 0, shown: new Set<number>() });
+  const state = useRef({ total: 0, lens: [] as number[], cur: 0, raf: 0, dir: 1, shown: new Set<number>() });
 
   // Measure the route once.
   useEffect(() => {
@@ -55,10 +55,10 @@ export function RouteMap({ geo, step, label }: { geo: RouteMapGeometry; step: nu
       progRef.current!.setAttribute("stroke-dashoffset", String(s.total - L));
       const p = route.getPointAtLength(L);
       const q = route.getPointAtLength(Math.min(s.total, L + 2));
-      planeRef.current!.setAttribute(
-        "transform",
-        `translate(${p.x} ${p.y}) rotate(${(Math.atan2(q.y - p.y, q.x - p.x) * 180) / Math.PI + 90})`,
-      );
+      // The van stays upright and simply faces the way it's driving.
+      if (Math.abs(q.x - p.x) > 0.05) s.dir = q.x < p.x ? -1 : 1;
+      vanRef.current!.setAttribute("transform", `translate(${p.x} ${p.y})`);
+      vanRef.current!.querySelector("text")!.setAttribute("transform", `scale(${s.dir} 1)`);
     };
     cancelAnimationFrame(s.raf);
     const frame = (now: number) => {
@@ -143,9 +143,12 @@ export function RouteMap({ geo, step, label }: { geo: RouteMapGeometry; step: nu
           );
         })}
       </g>
-      <text ref={planeRef} fontSize={26} fill="#17352D" textAnchor="middle" dominantBaseline="central" style={{ fontFamily: "var(--font-icons)" }}>
-        flight
-      </text>
+      <g ref={vanRef}>
+        <circle r={15} fill="#B7DF62" stroke="#17352D" strokeWidth={1.5} />
+        <text fontSize={19} fill="#17352D" textAnchor="middle" dominantBaseline="central" style={{ fontFamily: "var(--font-icons)" }}>
+          airport_shuttle
+        </text>
+      </g>
     </svg>
   );
 }

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Tour } from "@/content/types";
-import { flightTime } from "@/lib/site";
+import { tripLength } from "@/lib/site";
 import { Photo } from "@/components/ui/Photo";
 import { Icon } from "@/components/ui/Icon";
 
@@ -10,11 +10,12 @@ export const formatFare = (tour: Pick<Tour, "priceFrom">) =>
 const mono9 = "font-mono text-[9.5px] font-medium leading-none tracking-[.2em] text-muted";
 
 /**
- * Tour card styled as a boarding pass. On hover/focus the card lifts, the
- * photo zooms and the stub tears away slightly along the perforation.
- * Stacks vertically below 700px.
+ * Sri Lanka tour card styled as a "Journey Pass" — a ticket for a road trip
+ * around the island (no flight involved: tours start where visitors land, at
+ * CMB). On hover/focus the card lifts, the photo zooms and the stub tears away
+ * slightly along the perforation. Stacks vertically below 700px.
  */
-export function BoardingPassCard({
+export function JourneyPassCard({
   tour,
   variant = "home",
   priority = false,
@@ -36,7 +37,7 @@ export function BoardingPassCard({
       <div className="flex min-w-0 flex-auto flex-col overflow-hidden rounded-[22px] bg-paper">
         <div className="flex items-center justify-between gap-3 bg-forest px-5 py-3 font-mono text-[10px] font-medium leading-none tracking-[.2em] text-ivory">
           <span className="whitespace-nowrap">
-            <span className="max-[379px]:hidden">GREENWAY · </span>BOARDING PASS
+            <span className="max-[379px]:hidden">GREENWAY · </span>JOURNEY PASS
           </span>
           <span className="whitespace-nowrap text-lime">{tour.code}</span>
         </div>
@@ -51,17 +52,17 @@ export function BoardingPassCard({
         <div className={`flex flex-col px-6 pb-6 pt-[22px] ${list ? "gap-4" : "gap-[18px]"}`}>
           <div className="flex items-center gap-3.5">
             <div className="flex flex-col gap-1">
-              <span className="font-mono text-[10px] font-medium leading-none tracking-[.2em] text-muted">FROM</span>
+              <span className="font-mono text-[10px] font-medium leading-none tracking-[.2em] text-muted">START</span>
               <span className="font-sans text-[30px] font-extrabold leading-none tracking-[.02em]">{tour.from.code}</span>
               <span className="text-xs text-muted">{tour.from.name}</span>
             </div>
             <div aria-hidden="true" className="flex flex-1 items-center gap-2 text-teal">
               <span className="flex-1 border-t-[1.5px] border-dashed border-current opacity-50" />
-              <Icon name="flight" className="rotate-90 text-[22px]" />
+              <Icon name="airport_shuttle" className="text-[22px]" />
               <span className="flex-1 border-t-[1.5px] border-dashed border-current opacity-50" />
             </div>
             <div className="flex flex-col items-end gap-1 text-right">
-              <span className="font-mono text-[10px] font-medium leading-none tracking-[.2em] text-muted">TO</span>
+              <span className="font-mono text-[10px] font-medium leading-none tracking-[.2em] text-muted">FINISH</span>
               <span className="font-sans text-[30px] font-extrabold leading-none tracking-[.02em]">{tour.to.code}</span>
               <span className="text-xs text-muted">{tour.to.name}</span>
             </div>
@@ -70,9 +71,9 @@ export function BoardingPassCard({
           {list && <p className="m-0 text-sm leading-[1.55] text-muted">{tour.summary}</p>}
           <div className="grid grid-cols-3 gap-3 border-t border-forest/12 pt-4">
             {[
-              ["FLIGHT TIME", flightTime(tour.days, tour.nights)],
+              ["DURATION", tripLength(tour.days, tour.nights)],
               ["CLASS", tour.className],
-              ["VIA", tour.via],
+              ["STOPS", tour.via],
             ].map(([k, v]) => (
               <div key={k} className="flex flex-col gap-1.5">
                 <span className={mono9}>{k}</span>

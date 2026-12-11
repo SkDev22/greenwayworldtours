@@ -10,7 +10,7 @@ import { RouteMap } from "./RouteMap";
 
 /**
  * Day-by-day timeline synced with the route map: scrolling a day into the
- * middle of the screen (or clicking it) flies the plane to that stop. The map
+ * middle of the screen (or clicking it) drives the van to that stop. The map
  * stays pinned on every screen size (compact at the top on phones).
  */
 export function Itinerary({

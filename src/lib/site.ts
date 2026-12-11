@@ -17,8 +17,8 @@ export function whatsappHref(number: string, text?: string): string {
 
 export const pad2 = (n: number) => String(n).padStart(2, "0");
 
-/** "07D / 06N" */
-export const flightTime = (days: number, nights: number) => `${pad2(days)}D / ${pad2(nights)}N`;
+/** Tour length, e.g. "07D / 06N". */
+export const tripLength = (days: number, nights: number) => `${pad2(days)}D / ${pad2(nights)}N`;
 
 /** "Day 03" or "Days 03–04" */
 export const dayRange = ([a, b]: [number, number]) => (a === b ? pad2(a) : `${pad2(a)}–${pad2(b)}`);

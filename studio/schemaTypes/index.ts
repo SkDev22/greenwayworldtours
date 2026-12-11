@@ -85,8 +85,8 @@ export const tour = defineType({
       type: "object",
       group: "main",
       fields: [
-        { name: "boardsAt", type: "string" },
-        { name: "landsAt", type: "string" },
+        { name: "boardsAt", title: "Starts at", type: "string" },
+        { name: "landsAt", title: "Ends at", type: "string" },
         { name: "style", type: "string" },
       ],
     }),

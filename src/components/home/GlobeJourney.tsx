@@ -6,6 +6,7 @@ import type { Destination } from "@/content/types";
 import { ROUTE_DESTINATIONS } from "@/lib/geo/land";
 import { EASE, clamp, onScroll, reducedMotion } from "@/lib/motion/core";
 import { useMedia } from "@/lib/motion/useMedia";
+import { OUTBOUND as WORLD } from "@/lib/outbound";
 import { pad2 } from "@/lib/site";
 import { JourneyGlobe, type GlobeView } from "@/components/motion/JourneyGlobe";
 import { Photo } from "@/components/ui/Photo";
@@ -19,15 +20,6 @@ export interface JourneyTour {
   days: number;
   stops: [number, number][];
 }
-
-/** Destination copy for the journey cards (flight times are typical non-stop times). */
-const WORLD: Record<string, { blurb: string; flight: string; plan: string }> = {
-  Maldives: { blurb: "Overwater villas, house reefs and sandbanks — the shortest hop from Colombo to another world.", flight: "~1h 20m", plan: "Maldives" },
-  India: { blurb: "Rajasthan's forts, Kerala's backwaters and the Taj — we arrange flights, hotels and visas end to end.", flight: "~3h 45m to Delhi", plan: "India" },
-  Dubai: { blurb: "Desert dunes at dusk, old souks and a skyline like nowhere else — perfect for a short break.", flight: "~4h 30m", plan: "Dubai" },
-  Thailand: { blurb: "Islands and longtail boats, temples and street food — from Bangkok to the Andaman coast.", flight: "~3h 15m to Bangkok", plan: "Thailand" },
-  Singapore: { blurb: "Gardens by the Bay, hawker centres and a city built for easy, family-friendly travel.", flight: "~3h 45m", plan: "Singapore" },
-};
 
 const SRI_LANKA_VIEW: GlobeView = { lon: 80.7, lat: 7.8, zoom: 15 };
 const OVERVIEW_VIEW: GlobeView = { lon: 72, lat: 18, zoom: 0.95 };

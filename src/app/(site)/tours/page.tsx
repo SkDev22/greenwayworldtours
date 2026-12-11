@@ -53,7 +53,7 @@ export default async function ToursPage({ searchParams }: PageProps<"/tours">) {
         </section>
         <ToursExplorer key={`${cat}|${region}`} tours={tours} initialCategory={cat} initialRegion={region} />
       </main>
-      <CompactFooter site={site} heading="Not sure where to fly?" emphasis="Ask us." />
+      <CompactFooter site={site} heading="Not sure where to go?" emphasis="Ask us." />
       <WhatsAppFab number={site.whatsappNumber} />
     </MotionScope>
   );

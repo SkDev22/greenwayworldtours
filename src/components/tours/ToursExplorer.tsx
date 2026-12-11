@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { REGIONS, TOUR_CATEGORIES, type Region, type Tour } from "@/content/types";
-import { flightTime } from "@/lib/site";
-import { BoardingPassCard } from "./BoardingPassCard";
+import { tripLength } from "@/lib/site";
+import { JourneyPassCard } from "./JourneyPassCard";
 import { LENGTHS, chipClass, matchesLength, type CategoryFilter, type LengthFilter } from "./filters";
 import { Icon } from "@/components/ui/Icon";
 
@@ -18,7 +18,7 @@ export interface ToursExplorerProps {
   initialRegion?: RegionFilter;
 }
 
-/** Filterable, sortable tour list with "Passes" (cards) and "Board" (table) views. */
+/** Filterable, sortable tour list with "Passes" (journey pass cards) and "Board" (departures table) views. */
 export function ToursExplorer({ tours, initialCategory = "All", initialRegion = "All regions" }: ToursExplorerProps) {
   const [cat, setCat] = useState<CategoryFilter>(initialCategory);
   const [len, setLen] = useState<LengthFilter>("Any length");
@@ -85,7 +85,7 @@ export function ToursExplorer({ tours, initialCategory = "All", initialRegion = 
           <div className="flex flex-wrap items-center justify-between gap-4">
             <span aria-live="polite" className="font-mono text-xs font-medium leading-none tracking-[.18em] text-muted">
               <span className="font-bold text-forest">
-                {list.length} {list.length === 1 ? "FLIGHT" : "FLIGHTS"} FOUND
+                {list.length} {list.length === 1 ? "JOURNEY" : "JOURNEYS"} FOUND
               </span>{" "}
               · SORTED BY {sort.toUpperCase()}
             </span>
@@ -114,12 +114,12 @@ export function ToursExplorer({ tours, initialCategory = "All", initialRegion = 
           {list.length === 0 && (
             <div className="flex flex-col items-center gap-[18px] rounded-[28px] border-[1.5px] border-dashed border-forest/25 bg-paper px-6 py-20 text-center">
               <div className="relative grid h-[120px] w-[120px] place-items-center rounded-full border-[1.5px] border-dashed border-teal/50">
-                <Icon name="flight" className="rotate-45 text-[44px] text-teal" />
+                <Icon name="airport_shuttle" className="text-[44px] text-teal" />
                 <span className="absolute -right-1.5 -top-2.5 rounded-md bg-amber px-2 py-[5px] font-mono text-[10px] font-semibold leading-none tracking-[.14em]">
                   CANCELLED
                 </span>
               </div>
-              <h3 className="m-0 font-serif text-[clamp(34px,3.4vw,48px)] font-normal leading-[1.05]">No flights on this route yet.</h3>
+              <h3 className="m-0 font-serif text-[clamp(34px,3.4vw,48px)] font-normal leading-[1.05]">No journeys on this route yet.</h3>
               <p className="m-0 max-w-[44ch] leading-[1.6] text-muted">
                 None of our signature tours match these filters — but we build tailor-made journeys every week.
               </p>
@@ -137,7 +137,7 @@ export function ToursExplorer({ tours, initialCategory = "All", initialRegion = 
           {list.length > 0 && view === "passes" && (
             <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,600px),1fr))] gap-7">
               {list.map((t, i) => (
-                <BoardingPassCard key={t.slug} tour={t} variant="list" priority={i < 2} />
+                <JourneyPassCard key={t.slug} tour={t} variant="list" priority={i < 2} />
               ))}
             </div>
           )}
@@ -157,11 +157,11 @@ export function ToursExplorer({ tours, initialCategory = "All", initialRegion = 
                             · {t.from.code} → {t.to.code}
                           </span>
                         </span>
-                        <span className="shrink-0 rounded-[5px] bg-lime px-2 py-1 text-[10px] max-[379px]:hidden font-bold tracking-[.14em] text-night">BOARDING</span>
+                        <span className="shrink-0 rounded-[5px] bg-lime px-2 py-1 text-[10px] max-[379px]:hidden font-bold tracking-[.14em] text-night">DEPARTING</span>
                       </span>
                       <span className="font-serif text-[22px] leading-[1.15]">{t.title}</span>
                       <span className="font-mono text-[11px] tracking-[.1em] text-ivory/60">
-                        {flightTime(t.days, t.nights)} · {t.className}
+                        {tripLength(t.days, t.nights)} · {t.className}
                       </span>
                     </Link>
                   </li>
@@ -170,8 +170,8 @@ export function ToursExplorer({ tours, initialCategory = "All", initialRegion = 
               <table className="w-full min-w-[720px] border-collapse text-left max-[767px]:hidden">
                 <thead>
                   <tr className="font-mono text-[10px] font-medium tracking-[.2em] text-ivory/60">
-                    {["FLIGHT", "TOUR", "ROUTE", "TIME", "CLASS", "GATE"].map((h) => (
-                      <th key={h} scope="col" className={`border-b border-ivory/12 px-2.5 pb-3.5 font-medium ${h === "GATE" ? "text-right" : ""}`}>
+                    {["CODE", "TOUR", "ROUTE", "DURATION", "CLASS", "STATUS"].map((h) => (
+                      <th key={h} scope="col" className={`border-b border-ivory/12 px-2.5 pb-3.5 font-medium ${h === "STATUS" ? "text-right" : ""}`}>
                         {h}
                       </th>
                     ))}
@@ -189,10 +189,10 @@ export function ToursExplorer({ tours, initialCategory = "All", initialRegion = 
                       <td className="border-b border-ivory/7 px-2.5 py-[18px]">
                         {t.from.code} → {t.to.code}
                       </td>
-                      <td className="border-b border-ivory/7 px-2.5 py-[18px]">{flightTime(t.days, t.nights)}</td>
+                      <td className="border-b border-ivory/7 px-2.5 py-[18px]">{tripLength(t.days, t.nights)}</td>
                       <td className="border-b border-ivory/7 px-2.5 py-[18px] text-xs text-ivory/80">{t.className}</td>
                       <td className="border-b border-ivory/7 px-2.5 py-[18px] text-right">
-                        <span className="rounded-[5px] bg-lime px-2.5 py-1.5 text-[11px] font-bold tracking-[.14em] text-night">BOARDING</span>
+                        <span className="rounded-[5px] bg-lime px-2.5 py-1.5 text-[11px] font-bold tracking-[.14em] text-night">DEPARTING</span>
                       </td>
                     </tr>
                   ))}

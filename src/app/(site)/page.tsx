@@ -51,7 +51,7 @@ export default async function HomePage() {
         <Clouds variant="hero" />
         <Philosophy />
         <WhyGreenway />
-        <FeaturedTours tours={tours} />
+        <FeaturedTours tours={tours} destinations={home.destinations} />
         <Services services={home.services} />
         <Experiences experiences={home.experiences} />
         <StatsBoard stats={home.stats} />

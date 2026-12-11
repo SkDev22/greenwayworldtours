@@ -11,7 +11,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Icon } from "@/components/ui/Icon";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { Photo, resolveImage } from "@/components/ui/Photo";
-import { formatFare } from "@/components/tours/BoardingPassCard";
+import { formatFare } from "@/components/tours/JourneyPassCard";
 import { CompactFooter } from "@/components/layout/SiteFooter";
 import { WhatsAppFab } from "@/components/layout/Floating";
 import { Itinerary } from "@/components/tour/Itinerary";
@@ -84,7 +84,7 @@ export default async function TourPage({ params }: PageProps<"/tours/[slug]">) {
                 <span className="whitespace-nowrap text-lime">{tour.code}</span>
                 <span>{tour.from.code}</span>
                 <span aria-hidden="true" className="min-w-3 flex-[0_1_60px] border-t-[1.5px] border-dashed border-ivory/60" />
-                <Icon name="flight" className="rotate-90 text-lg" />
+                <Icon name="airport_shuttle" className="text-lg" />
                 <span aria-hidden="true" className="min-w-3 flex-[0_1_60px] border-t-[1.5px] border-dashed border-ivory/60" />
                 <span>{tour.to.code}</span>
               </div>
@@ -119,9 +119,9 @@ export default async function TourPage({ params }: PageProps<"/tours/[slug]">) {
               <p data-reveal className="m-0 max-w-[62ch] text-[clamp(17px,1.35vw,20px)] leading-[1.65] text-pretty">{tour.description}</p>
               <dl data-stagger="70" className="m-0 grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-3">
                 {[
-                  ["FLIGHT TIME", `${tour.days} days / ${tour.nights} nights`],
-                  ["BOARDS AT", tour.facts.boardsAt],
-                  ["LANDS AT", tour.facts.landsAt],
+                  ["DURATION", `${tour.days} days / ${tour.nights} nights`],
+                  ["STARTS AT", tour.facts.boardsAt],
+                  ["ENDS AT", tour.facts.landsAt],
                   ["TRAVEL STYLE", tour.facts.style],
                 ].map(([k, v]) => (
                   <div key={k} className="flex flex-col gap-2 rounded-[18px] bg-sage p-[18px]">
@@ -168,7 +168,7 @@ export default async function TourPage({ params }: PageProps<"/tours/[slug]">) {
             {/* Itinerary + route map */}
             <section aria-labelledby="it-title" className={`${sectionCls} gap-9`}>
               <div className="flex flex-col gap-5">
-                <Eyebrow no="03">Flight plan · Day by day</Eyebrow>
+                <Eyebrow no="03">Journey plan · Day by day</Eyebrow>
                 <h2 id="it-title" data-reveal className="m-0 font-serif text-[clamp(36px,4vw,60px)] font-normal leading-[1.02] tracking-[-.02em]">
                   Your route, <em className="italic text-teal">stop by stop.</em>
                 </h2>
@@ -247,7 +247,7 @@ export default async function TourPage({ params }: PageProps<"/tours/[slug]">) {
           <div className="site-container flex flex-col gap-8">
             <div className="flex flex-wrap items-end justify-between gap-5">
               <h2 id="rel-title" data-reveal className="m-0 font-serif text-[clamp(36px,4vw,60px)] font-normal leading-none tracking-[-.02em]">
-                Connecting <em className="italic text-teal">flights.</em>
+                More <em className="italic text-teal">journeys.</em>
               </h2>
               <Link href="/tours" className="inline-flex items-center gap-2.5 border-b-[1.5px] border-forest py-2.5 font-bold">
                 All tours <Icon name="arrow_forward" className="text-xl" />
@@ -263,7 +263,7 @@ export default async function TourPage({ params }: PageProps<"/tours/[slug]">) {
                   className="flex flex-col overflow-hidden rounded-[22px] bg-paper text-forest shadow-[0_10px_24px_rgba(23,53,45,.07)] transition-[transform,box-shadow] duration-500 ease-out-expo hover:-translate-y-1.5 hover:shadow-[0_26px_40px_rgba(23,53,45,.16)]"
                 >
                   <div className="flex justify-between bg-forest px-[18px] py-[11px] font-mono text-[10px] font-medium leading-none tracking-[.2em] text-ivory">
-                    <span>BOARDING PASS</span>
+                    <span>JOURNEY PASS</span>
                     <span className="text-lime">{t.code}</span>
                   </div>
                   <div className="relative h-[150px]">
@@ -273,7 +273,7 @@ export default async function TourPage({ params }: PageProps<"/tours/[slug]">) {
                     <span className="flex items-center gap-2.5 font-sans text-lg font-extrabold leading-none">
                       {t.from.code}
                       <span aria-hidden="true" className="flex-1 border-t-[1.5px] border-dashed border-forest/35" />
-                      <Icon name="flight" className="rotate-90 text-lg text-teal" />
+                      <Icon name="airport_shuttle" className="text-lg text-teal" />
                       <span aria-hidden="true" className="flex-1 border-t-[1.5px] border-dashed border-forest/35" />
                       {t.to.code}
                     </span>
