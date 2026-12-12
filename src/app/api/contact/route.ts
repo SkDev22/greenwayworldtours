@@ -19,7 +19,7 @@ export async function POST(req: Request) {
 
   const ip = clientIp(req.headers);
   const ipHash = hashIp(ip);
-  const limit = rateLimit(`contact:${ipHash}`, 5, 10 * 60_000);
+  const limit = await rateLimit(`contact:${ipHash}`, 5, 10 * 60_000);
   if (!limit.ok) return json({ error: "Too many messages. Please try again shortly or message us on WhatsApp." }, 429);
 
   const body = await readJson(req);
@@ -38,7 +38,7 @@ export async function POST(req: Request) {
   if (!parsed.success) return json({ error: "Please check the highlighted fields.", fields: fieldErrors(parsed.error.issues) }, 422);
 
   const ref = newReference();
-  const ok = await deliverContact(parsed.data, ref, ipHash);
+  const ok = await deliverContact(parsed.data, ref);
   if (!ok) return json({ error: "Your message didn't send. Please try again, or message us on WhatsApp." }, 502);
   return json({ ok: true, ref });
 }

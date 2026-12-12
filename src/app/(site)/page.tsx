@@ -50,12 +50,13 @@ export default async function HomePage() {
         <WindowHero shots={heroShots} />
         <GlobeJourney
           destinations={home.destinations}
+          abroad={home.abroad}
           tours={tours.map((t) => ({ slug: t.slug, code: t.code, title: t.title, days: t.days, stops: t.stops.map((s) => [s.lon, s.lat] as [number, number]) }))}
         />
         <Clouds variant="hero" />
         <Philosophy />
         <WhyGreenway />
-        <FeaturedTours tours={tours} destinations={home.destinations} />
+        <FeaturedTours tours={tours} destinations={home.destinations} abroad={home.abroad} />
         <Services services={home.services} />
         <Experiences experiences={home.experiences} />
         <StatsBoard stats={home.stats} />

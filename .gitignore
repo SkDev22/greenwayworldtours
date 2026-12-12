@@ -41,8 +41,5 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# Sanity Studio
-/studio/node_modules
-/studio/dist
-/studio/.sanity
-
+# Local development database (PGlite)
+/.data/

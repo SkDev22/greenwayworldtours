@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getSiteSettings } from "@/lib/content";
+import { getContent, getSiteSettings } from "@/lib/content";
 import { LegalPage } from "@/components/layout/LegalPage";
 
 export const metadata: Metadata = { title: "Privacy Policy", alternates: { canonical: "/privacy" } };
@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Privacy Policy", alternates: { canon
  * It describes exactly what this website does with personal data.
  */
 export default async function PrivacyPage() {
-  const site = await getSiteSettings();
+  const [site, { retentionMonths }] = await Promise.all([getSiteSettings(), getContent("system")]);
   return (
     <LegalPage title="Privacy Policy" updated="DRAFT" site={site}>
       <p className="rounded-xl bg-amber/20 p-4 text-sm">
@@ -38,10 +38,13 @@ export default async function PrivacyPage() {
         </li>
       </ul>
       <h2>How we use it</h2>
-      <p>To reply to your enquiry, prepare and manage your trip, and — only if you subscribed — send you travel inspiration. We do not sell your data.</p>
+      <p>
+        To reply to your enquiry, prepare and manage your trip, and — only if you subscribed and confirmed your email — send you travel
+        inspiration. Only our staff can see your enquiry, after signing in to our secure staff system. We do not sell your data.
+      </p>
       <h2>Who processes it for us</h2>
       <ul>
-        <li>Sanity (content and enquiry storage)</li>
+        <li>Neon (our database, which stores enquiries and newsletter sign-ups)</li>
         <li>Resend (sending emails)</li>
         <li>Cloudflare Turnstile (checking that form submissions come from people, not bots)</li>
         <li>Netlify (website hosting)</li>
@@ -52,7 +55,7 @@ export default async function PrivacyPage() {
         currently use advertising or analytics cookies. If we add analytics, we will only enable it after you choose &quot;Accept all&quot;.
       </p>
       <h2>How long we keep it</h2>
-      <p>[To confirm] Enquiries are kept for up to 24 months unless you book with us. You can ask us to delete your data at any time.</p>
+      <p>[To confirm] Once an enquiry is closed, we delete it automatically after {retentionMonths} months. Newsletter sign-ups that are never confirmed are deleted after 7 days. You can ask us to delete your data at any time.</p>
       <h2>Your rights</h2>
       <p>You can ask to see, correct or delete your data, or unsubscribe from emails, by contacting {site.email}.</p>
     </LegalPage>

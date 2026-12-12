@@ -1,8 +1,8 @@
 import type { Faq, ImageRef, Tour } from "../types";
 
 /**
- * Seed content for the five signature tours. Used when Sanity is not
- * configured, and by `pnpm seed:sanity` to fill a fresh Sanity dataset.
+ * Built-in content for the five signature tours. The website shows these until
+ * tours are saved in the staff console (Admin → Tours), which can import them.
  *
  * Itinerary activities come from the current greenwayworldtours.lk site.
  * Overnight stays, inclusions and FAQ answers marked [Placeholder] must be

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { TOUR_CATEGORIES, type Destination, type Tour } from "@/content/types";
 import { EASE, reducedMotion } from "@/lib/motion/core";
-import { OUTBOUND } from "@/lib/outbound";
+import type { OutboundInfo } from "@/lib/outbound";
 import { OutboundPassCard } from "./OutboundPassCard";
 import { JourneyPassCard } from "@/components/tours/JourneyPassCard";
 import {
@@ -32,13 +32,15 @@ const MODES: [Mode, string, string, string][] = [
 export function FeaturedTours({
   tours,
   destinations,
+  abroad,
 }: {
   tours: Tour[];
   destinations: Destination[];
+  abroad: Record<string, OutboundInfo>;
 }) {
   const [mode, setMode] = useState<Mode>("visit");
   const outbound = destinations.filter(
-    (d) => d.scope === "world" && OUTBOUND[d.name],
+    (d) => d.scope === "world" && abroad[d.name],
   );
   const panelRef = useRef<HTMLDivElement>(null);
   const first = useRef(true);
@@ -151,7 +153,7 @@ export function FeaturedTours({
           {mode === "abroad" ? (
             <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,600px),1fr))] gap-7">
               {outbound.map((d) => (
-                <OutboundPassCard key={d.slug} dest={d} />
+                <OutboundPassCard key={d.slug} dest={d} abroad={abroad} />
               ))}
               <div className="relative flex min-h-80 flex-col justify-between gap-7 overflow-hidden rounded-[22px] bg-night p-[clamp(28px,3vw,44px)] text-ivory">
                 <svg

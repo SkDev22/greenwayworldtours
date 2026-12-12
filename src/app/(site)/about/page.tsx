@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getSiteSettings, getTours } from "@/lib/content";
-import { GROUP_FOUNDED, companyCountWord, groupCompanies, heritageYears } from "@/content/seed/group";
-import { OFFICE_HOURS, directionsHref } from "@/lib/office";
+import { getGroup, getOfficeHours, getSiteSettings, getTours } from "@/lib/content";
+import { countWord, heritageYears } from "@/content/seed/group";
+import { directionsHref } from "@/lib/office";
 import { breadcrumbLd, organizationLd } from "@/lib/seo";
 import { pad2, whatsappHref } from "@/lib/site";
 import { MotionScope } from "@/components/motion/MotionScope";
@@ -62,8 +62,10 @@ const STEPS = [
 ];
 
 export default async function AboutPage() {
-  const [site, tours] = await Promise.all([getSiteSettings(), getTours()]);
-  const years = heritageYears();
+  const [site, tours, group, OFFICE_HOURS] = await Promise.all([getSiteSettings(), getTours(), getGroup(), getOfficeHours()]);
+  const { founded: GROUP_FOUNDED, companies: groupCompanies } = group;
+  const companyCountWord = countWord(groupCompanies.length);
+  const years = heritageYears(GROUP_FOUNDED);
   const wa = whatsappHref(site.whatsappNumber, "Hi Greenway, I'd like to plan a trip");
 
   const board: [string, string, string][] = [
@@ -111,7 +113,7 @@ export default async function AboutPage() {
                 </Link>
               </div>
             </div>
-            <PassportCard years={years} />
+            <PassportCard years={years} founded={GROUP_FOUNDED} />
           </div>
         </section>
 
@@ -371,7 +373,7 @@ export default async function AboutPage() {
 }
 
 /** Hero visual: the company's "passport" data page, with an ink stamp. */
-function PassportCard({ years }: { years: number }) {
+function PassportCard({ years, founded: GROUP_FOUNDED }: { years: number; founded: number }) {
   const fields: [string, string][] = [
     ["NAME", "Greenway World Tours"],
     ["MEMBER OF", "Greenway Group"],

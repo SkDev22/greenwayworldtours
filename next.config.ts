@@ -25,14 +25,20 @@ const securityHeaders = [
   { key: "X-DNS-Prefetch-Control", value: "on" },
 ];
 
-const sanityProjectId = process.env.SANITY_PROJECT_ID;
-
 const nextConfig: NextConfig = {
   // Don't advertise the framework.
   poweredByHeader: false,
   // Never publish browser source maps (the old site leaked its full source this way).
   productionBrowserSourceMaps: false,
   reactStrictMode: true,
+
+  // Postgres driver for the local development database: loaded by Node directly, not bundled.
+  serverExternalPackages: ["pg"],
+
+  // Photo uploads in the staff console (the browser shrinks anything bigger than ~3 MB first).
+  experimental: {
+    serverActions: { bodySizeLimit: "5mb" },
+  },
 
   // Tailwind CSS v4 is compiled through Turbopack.
   turbopack: {
@@ -46,10 +52,8 @@ const nextConfig: NextConfig = {
 
   images: {
     formats: ["image/avif", "image/webp"],
-    // Only allow optimising images from this project's Sanity CDN.
-    remotePatterns: sanityProjectId
-      ? [{ protocol: "https", hostname: "cdn.sanity.io", pathname: `/images/${sanityProjectId}/**` }]
-      : [],
+    // Only this site's own images: files in public/ and uploads served from /media/<id>.
+    remotePatterns: [],
   },
 
   async headers() {

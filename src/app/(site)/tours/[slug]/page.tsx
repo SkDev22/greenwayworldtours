@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { draftMode } from "next/headers";
 import { notFound } from "next/navigation";
-import { getSiteSettings, getTour, getTours } from "@/lib/content";
+import { getSiteSettings, getTour, getTourForPreview, getTours } from "@/lib/content";
+import { getStaff } from "@/lib/auth/guard";
+import { can } from "@/lib/auth/roles";
 import { buildRouteMap } from "@/lib/geo/route-map";
 import { absolute, breadcrumbLd, defaultOgImage, faqLd, tourLd } from "@/lib/seo";
 import { whatsappHref } from "@/lib/site";
@@ -21,10 +24,23 @@ export async function generateStaticParams() {
   return (await getTours()).map((t) => ({ slug: t.slug }));
 }
 
+/**
+ * Staff previewing from the console (draft mode + tours permission) see the saved version, drafts
+ * included. Everyone else sees published tours only.
+ */
+async function loadTour(slug: string) {
+  if ((await draftMode()).isEnabled) {
+    const staff = await getStaff();
+    if (staff && can(staff.role, "tours.manage")) return { tour: await getTourForPreview(slug), preview: true };
+  }
+  return { tour: await getTour(slug), preview: false };
+}
+
 export async function generateMetadata({ params }: PageProps<"/tours/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const tour = await getTour(slug);
+  const { tour, preview } = await loadTour(slug);
   if (!tour) return {};
+  if (preview) return { title: `Preview: ${tour.title}`, robots: { index: false, follow: false } };
   const img = resolveImage(tour.gallery[0]);
   const title = tour.seo?.title ?? `${tour.title} — ${tour.days} days in Sri Lanka`;
   const description = tour.seo?.description ?? tour.description;
@@ -50,7 +66,7 @@ const sectionCls = "flex flex-col border-b border-forest/12 py-14";
 
 export default async function TourPage({ params }: PageProps<"/tours/[slug]">) {
   const { slug } = await params;
-  const [tour, tours, site] = await Promise.all([getTour(slug), getTours(), getSiteSettings()]);
+  const [{ tour, preview }, tours, site] = await Promise.all([loadTour(slug), getTours(), getSiteSettings()]);
   if (!tour) notFound();
 
   const geo = buildRouteMap(tour.stops);
@@ -65,6 +81,14 @@ export default async function TourPage({ params }: PageProps<"/tours/[slug]">) {
       <JsonLd data={tourLd(tour, imageUrls)} />
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Tours", path: "/tours" }, { name: tour.title, path: `/tours/${tour.slug}` }])} />
       <JsonLd data={faqLd(tour.faqs)} />
+      {preview && (
+        <form method="post" action={`/admin/tours/preview?back=/tours/${tour.slug}`} className="fixed inset-x-3 bottom-3 z-[60] mx-auto flex max-w-[560px] items-center justify-between gap-3 rounded-full bg-amber px-5 py-2.5 text-forest shadow-xl">
+          <span className="font-mono text-[11px] font-semibold uppercase tracking-[.16em]">Staff preview · saved version</span>
+          <button type="submit" className="rounded-full bg-forest px-4 py-1.5 text-[13px] font-bold text-ivory">
+            Exit preview
+          </button>
+        </form>
+      )}
       <main id="main">
         {/* ------------------------------------------------------------- Hero */}
         <section className="relative flex min-h-[92svh] flex-col justify-end overflow-hidden bg-night text-ivory">

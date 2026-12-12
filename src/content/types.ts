@@ -1,7 +1,7 @@
 /**
  * Domain types for all site content.
  *
- * These are deliberately independent of any CMS. Sanity (or any future CMS)
+ * These are deliberately independent of storage. The database (or any future CMS)
  * is mapped into these shapes inside `src/lib/content/`, so components never
  * know where content came from. Swapping CMS = writing a new adapter.
  */

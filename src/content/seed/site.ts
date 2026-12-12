@@ -1,6 +1,7 @@
 import type {
   Destination,
   Experience,
+  Faq,
   GalleryItem,
   Service,
   SiteSettings,
@@ -87,4 +88,31 @@ export const seedStats: Stat[] = [
   { flight: "GW 005", label: "Signature tours", value: "05", status: "BOARDING" },
   { flight: "GW 240", label: "Happy travellers", value: "2400", status: "LANDED", sample: true },
   { flight: "GW 012", label: "Years · Greenway name", value: "12", status: "ON TIME", sample: true },
+];
+
+/** [Placeholder] Confirm the real opening hours (Sri Lanka time, UTC+5:30). */
+export const seedHours: { days: string; hours: string }[] = [
+  { days: "Mon – Fri", hours: "[09:00 – 18:00]" },
+  { days: "Saturday", hours: "[09:00 – 14:00]" },
+  { days: "Sun & public holidays", hours: "[WhatsApp only]" },
+];
+
+/** Questions on the contact page. */
+export const seedContactFaqs: Faq[] = [
+  {
+    q: "How quickly will you reply?",
+    a: "Within 24 hours, usually much sooner during office hours. For anything urgent — for example, if you're already travelling — WhatsApp or call us.",
+  },
+  {
+    q: "Do I need to pay anything to get a quote?",
+    a: "No. Quotes and itinerary suggestions are free and there's no obligation. We only ask for a deposit once you're happy with the plan and want to confirm.",
+  },
+  {
+    q: "Can you change one of your tours to fit my dates?",
+    a: "Yes — every tour is private and adjustable. Tell us your dates, group size and what you'd like more (or less) of, and we'll tailor the route.",
+  },
+  {
+    q: "I live in Sri Lanka. Can you help with travel abroad?",
+    a: "Yes. We arrange flights, hotels, transfers and visa guidance for Sri Lankan travellers heading to the Maldives, India, Dubai, Thailand, Singapore and beyond.",
+  },
 ];

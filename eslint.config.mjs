@@ -12,9 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
-    // Design prototypes and the separate Sanity Studio app.
+    // Design prototypes.
     "design/**",
-    "studio/**",
+    // Local development database.
+    ".data/**",
   ]),
 ]);
 

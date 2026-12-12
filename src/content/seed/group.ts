@@ -28,7 +28,7 @@ export interface GroupCompany {
 
 export const GROUP_FOUNDED = 1986;
 /** Years since Greenway Agencies opened (40 in 2026). */
-export const heritageYears = (now = new Date()) => now.getFullYear() - GROUP_FOUNDED;
+export const heritageYears = (founded: number, now = new Date()) => now.getFullYear() - founded;
 
 export const groupCompanies: GroupCompany[] = [
   {
@@ -130,8 +130,8 @@ export const groupCompanies: GroupCompany[] = [
 ];
 
 const NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
-/** "nine" — follows the list above when companies are added or removed. */
-export const companyCountWord = NUMBER_WORDS[groupCompanies.length] ?? String(groupCompanies.length);
+/** 9 → "nine" (for "One of nine Greenway companies"). */
+export const countWord = (n: number) => NUMBER_WORDS[n] ?? String(n);
 
 /** Initials for the placeholder logo tile, e.g. "Greenway Lands" → "GL". */
 export const initials = (name: string) =>
@@ -183,3 +183,13 @@ export const chairman = {
   // From the Chairman's message on greenway.lk
   quote: "This is more than a service. This is about building bridges, uplifting communities, and supporting a vision of hope and resilience.",
 };
+
+/** Everything on /group (and the group parts of /about), as edited in Admin → Content → Our Group. */
+export interface GroupContent {
+  founded: number;
+  chairman: { name: string; role: string; quote: string };
+  companies: GroupCompany[];
+  milestones: GroupMilestone[];
+}
+
+export const seedGroup: GroupContent = { founded: GROUP_FOUNDED, chairman, companies: groupCompanies, milestones: groupMilestones };

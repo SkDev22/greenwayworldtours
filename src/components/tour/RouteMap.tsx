@@ -19,6 +19,11 @@ export function RouteMap({ geo, step, label }: { geo: RouteMapGeometry; step: nu
   // Measure the route once.
   useEffect(() => {
     const route = routeRef.current!;
+    // A tour with no stops yet (a new draft) has no route to measure
+    if (!geo.route || geo.stops.length === 0) {
+      state.current.total = 0;
+      return;
+    }
     const total = route.getTotalLength();
     const samp: [number, number, number][] = [];
     for (let i = 0; i <= 800; i++) {

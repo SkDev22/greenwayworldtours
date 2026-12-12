@@ -18,7 +18,7 @@ export async function POST(req: Request) {
 
   const ip = clientIp(req.headers);
   const ipHash = hashIp(ip);
-  const limit = rateLimit(`enquiry:${ipHash}`, 5, 10 * 60_000);
+  const limit = await rateLimit(`enquiry:${ipHash}`, 5, 10 * 60_000);
   if (!limit.ok) return json({ error: "Too many enquiries. Please try again shortly or message us on WhatsApp." }, 429);
 
   const body = await readJson(req);
@@ -44,7 +44,7 @@ export async function POST(req: Request) {
   if (data.tour && !tour) return json({ error: "Unknown tour." }, 422);
 
   const ref = newReference();
-  const ok = await deliverEnquiry(data, ref, tour?.title ?? null, ipHash);
+  const ok = await deliverEnquiry(data, ref, tour?.title ?? null);
   if (!ok) return json({ error: "Your enquiry didn't send. Please try again, or message us on WhatsApp." }, 502);
   return json({ ok: true, ref });
 }

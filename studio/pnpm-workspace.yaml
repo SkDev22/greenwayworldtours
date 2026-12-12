@@ -1,4 +1,0 @@
-# The Studio is a separate app with its own dependencies, so the website's
-# Netlify build never installs the CMS.
-packages:
-  - "."

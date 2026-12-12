@@ -17,6 +17,7 @@ export interface OutboundInfo {
   arrange: string;
 }
 
+/** Built-in trips abroad (Admin → Content → Trips abroad replaces them). */
 export const OUTBOUND: Record<string, OutboundInfo> = {
   Maldives: {
     code: "MLE",
@@ -60,4 +61,5 @@ export const OUTBOUND: Record<string, OutboundInfo> = {
   },
 };
 
-export const planHref = (dest: string) => `/plan-your-trip?dest=${encodeURIComponent(OUTBOUND[dest]?.plan ?? dest)}`;
+export const planHref = (dest: string, abroad: Record<string, OutboundInfo>) =>
+  `/plan-your-trip?dest=${encodeURIComponent(abroad[dest]?.plan ?? dest)}`;

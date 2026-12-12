@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getSiteSettings } from "@/lib/content";
+import { getGroup, getSiteSettings } from "@/lib/content";
 import {
-  GROUP_FOUNDED,
-  chairman,
-  companyCountWord,
-  groupCompanies,
-  groupMilestones,
+  countWord,
   heritageYears,
+  type GroupCompany,
 } from "@/content/seed/group";
 import { breadcrumbLd } from "@/lib/seo";
 import { pad2 } from "@/lib/site";
@@ -24,19 +21,24 @@ import { Icon } from "@/components/ui/Icon";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { Photo } from "@/components/ui/Photo";
 
-const list = groupCompanies.map((c) => c.name);
-export const metadata: Metadata = {
-  title: "Greenway Group",
-  description: `Greenway Group of companies in Kurunegala, since ${GROUP_FOUNDED}: ${list.slice(0, -1).join(", ")} and ${list.at(-1)}.`,
-  alternates: { canonical: "/group" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { founded, companies } = await getGroup();
+  const list = companies.map((c) => c.name);
+  return {
+    title: "Greenway Group",
+    description: `Greenway Group of companies in Kurunegala, since ${founded}: ${list.slice(0, -1).join(", ")} and ${list.at(-1)}.`,
+    alternates: { canonical: "/group" },
+  };
+}
 
 const mono = "font-mono text-[10px] font-medium leading-none tracking-[.2em]";
 const Cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 
 export default async function GroupPage() {
-  const site = await getSiteSettings();
-  const years = heritageYears();
+  const [site, group] = await Promise.all([getSiteSettings(), getGroup()]);
+  const { founded: GROUP_FOUNDED, chairman, companies: groupCompanies, milestones: groupMilestones } = group;
+  const companyCountWord = countWord(groupCompanies.length);
+  const years = heritageYears(GROUP_FOUNDED);
   const facts: [string, string, string][] = [
     ["EST", `The year Greenway Agencies opened`, String(GROUP_FOUNDED)],
     ["YRS", "Years serving Kurunegala families", `${years}+`],
@@ -50,7 +52,7 @@ export default async function GroupPage() {
       <main id="main">
         {/* ------------------------------------------------------------ Hero */}
         <section className="relative overflow-hidden bg-night px-[clamp(20px,4vw,56px)] pb-[clamp(72px,9vw,130px)] pt-[clamp(140px,18vh,190px)] text-ivory">
-          <LogoBackdrop />
+          <LogoBackdrop companies={groupCompanies} />
           <div className="site-container relative grid grid-cols-[minmax(0,1fr)] items-center gap-[clamp(40px,6vw,88px)] min-[1024px]:grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)]">
             <div className="flex flex-col gap-6">
               <nav aria-label="Breadcrumb" className="font-mono text-[11px] font-medium leading-none tracking-[.16em] text-ivory/80">
@@ -315,7 +317,7 @@ function numberWord(n: number): string {
 }
 
 /** Faint, tilted pattern of company logo tiles behind the hero (decorative). */
-function LogoBackdrop() {
+function LogoBackdrop({ companies: groupCompanies }: { companies: GroupCompany[] }) {
   const cols = 9;
   const rows = 6;
   return (

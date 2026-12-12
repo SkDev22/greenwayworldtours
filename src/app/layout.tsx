@@ -5,6 +5,7 @@ import { defaultLocale, localeMeta } from "@/i18n/config";
 import { defaultOgImage, siteUrl } from "@/lib/seo";
 import { CompassCursor } from "@/components/motion/CompassCursor";
 import { PageTransitions } from "@/components/motion/PageTransitions";
+import { SiteOnly } from "@/components/motion/SiteOnly";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -57,10 +58,12 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         {children}
-        <PageTransitions />
-        <CompassCursor />
-        {/* Paper grain over everything. */}
-        <div aria-hidden="true" className="grain pointer-events-none fixed inset-0 z-[9990] opacity-[.07] mix-blend-multiply" />
+        <SiteOnly>
+          <PageTransitions />
+          <CompassCursor />
+          {/* Paper grain over everything. */}
+          <div aria-hidden="true" className="grain pointer-events-none fixed inset-0 z-[9990] opacity-[.07] mix-blend-multiply" />
+        </SiteOnly>
       </body>
     </html>
   );

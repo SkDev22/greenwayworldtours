@@ -6,7 +6,7 @@ import type { Destination } from "@/content/types";
 import { ROUTE_DESTINATIONS } from "@/lib/geo/land";
 import { EASE, clamp, onScroll, reducedMotion } from "@/lib/motion/core";
 import { useMedia } from "@/lib/motion/useMedia";
-import { OUTBOUND as WORLD } from "@/lib/outbound";
+import type { OutboundInfo } from "@/lib/outbound";
 import { pad2 } from "@/lib/site";
 import { JourneyGlobe, type GlobeView } from "@/components/motion/JourneyGlobe";
 import { Photo } from "@/components/ui/Photo";
@@ -37,7 +37,15 @@ type Step =
  * stop. Phones/tablets: the globe sticks at the top while stop cards scroll
  * beneath it. Reduced motion / very short screens: a normal tabbed section.
  */
-export function GlobeJourney({ destinations, tours }: { destinations: Destination[]; tours: JourneyTour[] }) {
+export function GlobeJourney({
+  destinations,
+  tours,
+  abroad: WORLD,
+}: {
+  destinations: Destination[];
+  tours: JourneyTour[];
+  abroad: Record<string, OutboundInfo>;
+}) {
   const steps = useMemo<Step[]>(() => {
     const world = destinations
       .filter((d) => d.scope === "world")

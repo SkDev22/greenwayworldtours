@@ -35,7 +35,7 @@ export function NewsletterForm() {
     return (
       <div role="status" className="flex items-center gap-3 rounded-2xl border border-lime/40 bg-lime/12 px-[18px] py-3.5">
         <Icon name="check_circle" className="text-[22px] text-lime" />
-        You&apos;re on the list. First postcard lands soon.
+        Almost there: check your inbox and confirm your email.
       </div>
     );
   }

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getSiteSettings } from "@/lib/content";
+import { getContactFaqs, getOfficeHours, getSiteSettings } from "@/lib/content";
 import { TOPICS, type ContactMessage } from "@/lib/contact/schema";
 import { breadcrumbLd, organizationLd } from "@/lib/seo";
-import { OFFICE_HOURS, directionsHref } from "@/lib/office";
+import { directionsHref } from "@/lib/office";
 import { whatsappHref } from "@/lib/site";
 import { MotionScope } from "@/components/motion/MotionScope";
 import { Words } from "@/components/motion/Words";
@@ -22,27 +22,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
 };
 
-const FAQS = [
-  {
-    q: "How quickly will you reply?",
-    a: "Within 24 hours, usually much sooner during office hours. For anything urgent — for example, if you're already travelling — WhatsApp or call us.",
-  },
-  {
-    q: "Do I need to pay anything to get a quote?",
-    a: "No. Quotes and itinerary suggestions are free and there's no obligation. We only ask for a deposit once you're happy with the plan and want to confirm.",
-  },
-  {
-    q: "Can you change one of your tours to fit my dates?",
-    a: "Yes — every tour is private and adjustable. Tell us your dates, group size and what you'd like more (or less) of, and we'll tailor the route.",
-  },
-  {
-    q: "I live in Sri Lanka. Can you help with travel abroad?",
-    a: "Yes. We arrange flights, hotels, transfers and visa guidance for Sri Lankan travellers heading to the Maldives, India, Dubai, Thailand, Singapore and beyond.",
-  },
-];
-
 export default async function ContactPage({ searchParams }: PageProps<"/contact">) {
-  const [site, sp] = await Promise.all([getSiteSettings(), searchParams]);
+  const [site, sp, OFFICE_HOURS, FAQS] = await Promise.all([getSiteSettings(), searchParams, getOfficeHours(), getContactFaqs()]);
   // URL parameters are untrusted: accept only a known topic.
   const topic = typeof sp.topic === "string" && (TOPICS as readonly string[]).includes(sp.topic) ? (sp.topic as ContactMessage["topic"]) : undefined;
   const wa = whatsappHref(site.whatsappNumber, "Hi Greenway, I have a question");

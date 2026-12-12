@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Destination } from "@/content/types";
-import { OUTBOUND, planHref } from "@/lib/outbound";
+import { planHref, type OutboundInfo } from "@/lib/outbound";
 import { Photo } from "@/components/ui/Photo";
 import { Icon } from "@/components/ui/Icon";
 
@@ -11,12 +11,12 @@ const mono9 = "font-mono text-[9.5px] font-medium leading-none tracking-[.2em] t
  * shape as the Journey Pass so both sets read as one family — but this one
  * really involves a flight. Links to the trip planner with the destination set.
  */
-export function OutboundPassCard({ dest }: { dest: Destination }) {
-  const o = OUTBOUND[dest.name];
+export function OutboundPassCard({ dest, abroad }: { dest: Destination; abroad: Record<string, OutboundInfo> }) {
+  const o = abroad[dest.name];
   if (!o) return null;
   return (
     <Link
-      href={planHref(dest.name)}
+      href={planHref(dest.name, abroad)}
       data-cursor="Plan"
       data-route={`CMB → ${o.code}`}
       aria-label={`${dest.name}: flights from Colombo (${o.flight}), best time ${dest.bestTime}. Plan this trip`}
